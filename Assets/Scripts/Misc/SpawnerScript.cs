@@ -8,9 +8,11 @@ public class SpawnerScript : MonoBehaviour
     public Vector3[] GOPositions;
     public PlayerSOScript Vals;
     public GameObject LeftDoor;
-    public GameObject LeftTrans;
+    //public GameObject LeftTrans;
     public GameObject RightDoor;
-    public GameObject RightTrans;
+    //public GameObject RightTrans;
+    public GameObject Boss1;
+    //public Vector3 Boss1SpawnPos;
     
     //public GameObject Camera;
     //public GameObject Player;
@@ -93,6 +95,7 @@ public class SpawnerScript : MonoBehaviour
         Door.GetComponent<BoxCollider2D>().enabled = false;
         Door.GetComponent<SpriteRenderer>().enabled = false;
     }
+    //
     public void Spawn()
     {
         /*int countLoaded = SceneManager.sceneCount;
@@ -106,15 +109,24 @@ public class SpawnerScript : MonoBehaviour
         }
         }*/
         //GetArray of scenes, if gameObject doesnt belong to scene x, unload scene x
-        
-        for (int i = 0; i< GOsInScene.Length; i++)
+
+        for (int i = 0; i < GOsInScene.Length; i++)
         {
             GameObject GO = Instantiate(GOsInScene[i], GOPositions[i], Quaternion.identity);
             if (GO.scene != gameObject.scene)
             {
                 SceneManager.MoveGameObjectToScene(GO, gameObject.scene);
             }
-           
+
+        }
+    }
+    public void StartBossEncounter(string WhichBoss, Vector3 BossSpawnPos)
+    {
+        switch(WhichBoss)
+        {
+            case "Boss1":
+                GameObject Boss = Instantiate(Boss1, BossSpawnPos, Quaternion.identity);
+                break;
         }
     }
     

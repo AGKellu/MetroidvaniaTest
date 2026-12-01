@@ -30,7 +30,7 @@ public class PlayerAttack : MonoBehaviour
     [Header("PlayerAttributes")]
     //[SerializeField] private float timeBetweenAttack = 0;
     private float timeSinceAttack;
-    public bool attacking = false;
+    public bool attacking;
     //public bool shooting = false;
     public bool casting = false;
     public int Health;
@@ -114,7 +114,8 @@ public class PlayerAttack : MonoBehaviour
     //when getting a new health mask, HealthMasks.Add(newMask);
     //private int MaskInt = 0;
     //private int HealthInt = 0;
-   // [SerializeField] public PlayerSOScript Values;
+    // [SerializeField] public PlayerSOScript Values;
+    private InputAction VolumeControl;
     void Awake()
     {
         if (instance == null)
@@ -141,6 +142,7 @@ public class PlayerAttack : MonoBehaviour
         ShootSpell = InputSystem.actions.FindAction("Attacks/FireSpell");
         ShootSpell.performed += ctx => CastSpell();
         ShootSpell.canceled += ctx => EndCast();
+
         //Cast.canceled += ctx => EndSpell();
         // Melee.performed += ctx => StartFireSpell1();
         // Melee.canceled += ctx => SpellCheck();
@@ -161,12 +163,13 @@ public class PlayerAttack : MonoBehaviour
         invisible = false;
         RangeFinder.GetComponent<CircleCollider2D>().radius = EffectiveRange;
         // Aiming = false;
+
         //GameObject Spawner = GameObject.FindGameObjectWithTag("Spawner");
         //Camera = Spawner.GetComponent<SpawnerScript>().Camera;
         //Camera = GameObject.FindGameObjectWithTag("MainCamera");
 
     }
-
+    
     public void TakeDamage(int AttackDamage)
     {
         if (!invuln)
@@ -255,6 +258,7 @@ public class PlayerAttack : MonoBehaviour
     {
         if (PlayerMovement.instance.Grounded && ableToAttack && !attacking)
         {
+            //Debug.Log("What");
             //Aiming = true;
             //AimRay.SetActive(true);
             //PlayerAnim.speed = 0;
@@ -535,6 +539,7 @@ public class PlayerAttack : MonoBehaviour
                 {
 
                     transform.position = ClonePlayer.transform.position;
+                    inCooldown = false;
                     Destroy(ClonePlayer);
                 }
             }
@@ -678,7 +683,9 @@ public class PlayerAttack : MonoBehaviour
                    // if (Unlockables[SpellInt] == true)
                     //{
                         GameObject PlayerClone = Instantiate(ClonePlayer, transform.position, Quaternion.identity);
-                        PlayerClone.transform.rotation = transform.rotation;
+                    PlayerClone.transform.rotation = transform.rotation;
+                    invisible = true;
+                    //inCooldown = true;
                         Destroy(PlayerClone, 3);
                     //}
 
@@ -699,14 +706,14 @@ public class PlayerAttack : MonoBehaviour
                 {
                     PlayerMovement.instance.ableToMove = false;
                     GameObject PlayerClone = Instantiate(ClonePlayer, transform.position, Quaternion.identity);
-                    if (transform.rotation == Quaternion.Euler(0, 180, 0))
-                    {
+                    //if (transform.rotation == Quaternion.Euler(0, 180, 0))
+                    //{
                         PlayerClone.GetComponent<PlayerCloneCollider>().direction = transform.right;
-                    }
-                    else if (transform.rotation == Quaternion.Euler(0, 0, 0))
-                    {
-                        PlayerClone.GetComponent<PlayerCloneCollider>().direction = transform.right;
-                    }
+                    //}
+                    //else if (transform.rotation == Quaternion.Euler(0, 0, 0))
+                    //{
+                      //  PlayerClone.GetComponent<PlayerCloneCollider>().direction = new Vector3(1,0, 0);
+                    //}
                     PlayerClone.transform.rotation = transform.rotation;
                     gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, 0);
                     PlayerClone.GetComponent<SpriteRenderer>().color = new Color(255, 255, 255, 145);
@@ -734,6 +741,10 @@ public class PlayerAttack : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
         inCooldown = false;
+        if (invisible)
+        {
+            invisible = false;
+        }
         //Debug.Log(inCooldown);
     }
 
@@ -767,7 +778,7 @@ public class PlayerAttack : MonoBehaviour
 
 
     }
-    public void Transition()
+   /* public void Transition()
     {
         //Values.Health = Health;
         //Values.maxHealth = maxHealth;
@@ -781,6 +792,6 @@ public class PlayerAttack : MonoBehaviour
         //Values.currentTransform = transform.position;
         //Destroy(gameObject, 0);
         //Debug.Log(Values.currentTransform);
-    }
+    }*/
 
 }

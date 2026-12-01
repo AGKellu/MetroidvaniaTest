@@ -1,8 +1,12 @@
 using UnityEngine;
-
+using System.Collections;
+using UnityEngine.InputSystem;
 public class PickupScript : MonoBehaviour
 {
     public string AbilityUnlocked;
+    public AudioSource audioSource;
+    //public AudioClip FanfareClip;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +24,7 @@ public class PickupScript : MonoBehaviour
         {
 
             Player.GetComponent<PlayerAttack>().ableToAttack = true;
+            StartCoroutine(Timer());
         }
         if (Ability == "LongBeam")
         {
@@ -32,14 +37,27 @@ public class PickupScript : MonoBehaviour
         //{
         if (Coll.gameObject.CompareTag("Player"))
         {
+
+            UnlockAbility(AbilityUnlocked, Coll.gameObject);
             
-        UnlockAbility(AbilityUnlocked, Coll.gameObject);
-        Destroy(gameObject);
         }
         //}
         //if (Coll.gameObject.name == "LongBeam")
         //{
-          //  Coll.gameObject.GetComponent<PlayerAttack>().EffectiveRange = 1.25f;
+        //  Coll.gameObject.GetComponent<PlayerAttack>().EffectiveRange = 1.25f;
         //}
+    }
+    IEnumerator Timer()
+    {
+        Debug.Log("Play fanfare for 3 seconds, stop attack and movement");
+        InputSystem.actions.FindActionMap("Attacks").Disable();
+         PlayerMovement.instance.StopAllMovement();
+        SaveLoad.instance.MusicManager.GetComponent<AudioSource>().Pause();
+        audioSource.Play();
+        yield return new WaitForSeconds(3);
+        SaveLoad.instance.MusicManager.GetComponent<AudioSource>().UnPause();
+        PlayerMovement.instance.AllowMovement();
+        InputSystem.actions.FindActionMap("Attacks").Enable();
+        Destroy(gameObject);
     }
 }

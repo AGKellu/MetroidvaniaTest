@@ -1510,7 +1510,7 @@ RectTransform:
   m_Father: {fileID: 603152615}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4027,8 +4027,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 892382641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12826,7 +12826,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2f3be059c742ca942b3d8c9f0d31b0b6, type: 3}
+  m_Resource: {fileID: 8300000, guid: 07dc3b37f3134cf47bb2e08294bd768d, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -13793,6 +13793,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1594411862}
   - component: {fileID: 1594411863}
+  - component: {fileID: 1594411864}
   m_Layer: 0
   m_Name: MusicManager
   m_TagString: Untagged
@@ -13912,6 +13913,14 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!81 &1594411864
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1594411861}
+  m_Enabled: 0
 --- !u!1 &1599797373
 GameObject:
   m_ObjectHideFlags: 0
@@ -18538,16 +18547,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveLoad
   SavedInRoom: 0
-  ableToAttack: 0
+  SavedAbleToAttack: 0
   SavedHealth: 0
   SavedMaxHealth: 0
   SavedAmmo: 0
+  SavedEffectiveRange: 0
   SavedRoomName: 
   BreakableDoors: 00
-  AttackUnlockables: 
-  MovementUnlockables: 
+  SavedAttackUnlockables: 
+  SavedMovementUnlockables: 
+  SavedVolume: 0
   SaveJingle: {fileID: 8300000, guid: 2f7e94e6d9ef42441b05b12c3ff80f03, type: 3}
   LoadJingle: {fileID: 8300000, guid: 7bf99f084ab989247853217aae2ba162, type: 3}
+  MusicManager: {fileID: 0}
 --- !u!1 &2140330087
 GameObject:
   m_ObjectHideFlags: 0
@@ -18955,6 +18967,7 @@ MonoBehaviour:
   CrouchHB: {fileID: 855409756768123221}
   climbPosition: {x: 0, y: 0}
   OnSaveStation: 0
+  OnElevator: 0
   cameraFollowObject: {fileID: 0}
   cameraFollowGO: {fileID: 8467875333506691330}
   thingy: 0.35
@@ -19630,24 +19643,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!1 &1820901285221597743
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5409430533116431271}
-  - component: {fileID: 2539099211183200084}
-  - component: {fileID: 4530704659809192587}
-  m_Layer: 0
-  m_Name: EventSystem
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!114 &1850949794370592773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20010,21 +20005,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &2539099211183200084
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820901285221597743}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
-  m_sendNavigationEvents: 1
-  m_DragThreshold: 10
 --- !u!4 &2772787370695897088
 Transform:
   m_ObjectHideFlags: 0
@@ -20189,9 +20169,8 @@ Transform:
   - {fileID: 3106516047594794161}
   - {fileID: 459012413655537881}
   - {fileID: 8868040929669475320}
-  - {fileID: 427575992238686773}
   - {fileID: 2452264258697962841}
-  - {fileID: 5409430533116431271}
+  - {fileID: 427575992238686773}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!4 &3106516047594794161
@@ -20358,16 +20337,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveLoad
   SavedInRoom: 0
-  ableToAttack: 0
+  SavedAbleToAttack: 0
   SavedHealth: 0
   SavedMaxHealth: 0
   SavedAmmo: 0
+  SavedEffectiveRange: 0
   SavedRoomName: 
   BreakableDoors: 00
-  AttackUnlockables: 
-  MovementUnlockables: 
+  SavedAttackUnlockables: 
+  SavedMovementUnlockables: 
+  SavedVolume: 0
   SaveJingle: {fileID: 8300000, guid: 2f7e94e6d9ef42441b05b12c3ff80f03, type: 3}
   LoadJingle: {fileID: 8300000, guid: 7bf99f084ab989247853217aae2ba162, type: 3}
+  MusicManager: {fileID: 1594411861}
 --- !u!61 &3748369907181225785
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20811,7 +20793,7 @@ MonoBehaviour:
   ableToAttack: 0
   ableToMelee: 1
   invisible: 0
-  EffectiveRange: 0.75
+  EffectiveRange: 0.5
   RangeFinder: {fileID: 261453287210589188}
   trueMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   flashMaterial: {fileID: 2100000, guid: b95519cc062f57a4bbb73f4d34b5683c, type: 2}
@@ -20852,37 +20834,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23326c0a10e549f4fb4e8d5d58f331a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneSwapManager
---- !u!114 &4530704659809192587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820901285221597743}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
-  m_SendPointerHoverToParent: 1
-  m_MoveRepeatDelay: 0.5
-  m_MoveRepeatRate: 0.1
-  m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_DeselectOnBackgroundClick: 1
-  m_PointerBehavior: 0
-  m_CursorLockBehavior: 0
-  m_ScrollDeltaPerTick: 6
 --- !u!4 &4531421747276197511
 Transform:
   m_ObjectHideFlags: 0
@@ -21083,21 +21034,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5409430533116431271
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1820901285221597743}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3053509463625271744}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &5433912406289124987
 Transform:
   m_ObjectHideFlags: 0

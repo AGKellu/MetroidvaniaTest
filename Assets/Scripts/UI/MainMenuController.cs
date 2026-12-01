@@ -79,6 +79,9 @@ public class MainMenuController : MonoBehaviour
         resolutionDropdown.AddOptions(options);
         resolutionDropdown.value = currentResolutionIndex;
         resolutionDropdown.RefreshShownValue();
+        //Debug.Log(SaveLoad.instance.SetFloat());
+        //AudioListener.volume = SaveLoad.instance.SetFloat();
+        SaveLoad.instance.LoadPrefs();
     }
 
     public void SetResolution(int resolutionIndex)
@@ -113,7 +116,7 @@ public class MainMenuController : MonoBehaviour
         SceneManager.MoveGameObjectToScene(Player, SceneManager.GetSceneByName(_newGameLevel));
         GameObject[] Doors = GameObject.FindGameObjectsWithTag("Door");
         GameObject SpawnDoor = null;
-        foreach(GameObject Door in Doors)
+        foreach (GameObject Door in Doors)
         {
             if (Door.scene.name == _newGameLevel)
             {
@@ -135,6 +138,10 @@ public class MainMenuController : MonoBehaviour
         }
         GameObject Music = GameObject.Find("MusicManager");
         Music.GetComponent<AudioSource>().volume = AudioListener.volume;
+
+        //Music.GetComponent<AudioSource>().volume = AudioListener.volume;
+        Music.GetComponent<AudioListener>().enabled = true;
+        //Music.GetComponent<AudioSource>().Pause();
         Music.GetComponent<AudioSource>().Play();
         //CameraManager.instance.gameObject.SetActive(true);
         /*CameraManager.instance.Load();
@@ -172,7 +179,7 @@ public class MainMenuController : MonoBehaviour
             //Debug.Log(saveObject.SavedRoomName);
             //yield return null;
             //loadGameLevel = saveObject.SavedRoomName;
-           
+
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(loadGameLevel, LoadSceneMode.Additive);
             while (!asyncLoad.isDone)
             {
@@ -182,9 +189,10 @@ public class MainMenuController : MonoBehaviour
 
             }
             Player.SetActive(true);
-           // Player.AddComponent<AudioListener>();
+            SaveLoad.instance.Load();
+            // Player.AddComponent<AudioListener>();
             SceneManager.MoveGameObjectToScene(Player, SceneManager.GetSceneByName(loadGameLevel));
-            
+
             GameObject SaveStation = GameObject.Find("SaveStation");
             GameObject Spawner = GameObject.Find("Spawner");
             if (SaveStation)
@@ -192,23 +200,26 @@ public class MainMenuController : MonoBehaviour
 
                 //SaveStation.GetComponent<SaveLoad>().Load();
                 Spawner.GetComponent<SpawnerScript>().PlayerCheck(SaveStation, true);
+                SaveStation.GetComponent<AudioSource>().volume = AudioListener.volume;
 
             }
 
             GameObject Music = GameObject.Find("MusicManager");
+            //Music.SetActive(true);
             Music.GetComponent<AudioSource>().volume = AudioListener.volume;
+            Music.GetComponent<AudioListener>().enabled = true;
             Music.GetComponent<AudioSource>().Pause();
-           /* CameraManager.instance.Load();
-            GameObject[] Boundaries = GameObject.FindGameObjectsWithTag("Boundary");
-            foreach (GameObject Boundary in Boundaries)
-            {
-                if (Boundary.scene.name == _newGameLevel)
-                {
-                    CameraManager.instance.PlayerFollowCam.GetComponent<CinemachineConfiner2D>().BoundingShape2D = Boundary.GetComponent<BoxCollider2D>();
-                }
-            }*/
+            /* CameraManager.instance.Load();
+             GameObject[] Boundaries = GameObject.FindGameObjectsWithTag("Boundary");
+             foreach (GameObject Boundary in Boundaries)
+             {
+                 if (Boundary.scene.name == _newGameLevel)
+                 {
+                     CameraManager.instance.PlayerFollowCam.GetComponent<CinemachineConfiner2D>().BoundingShape2D = Boundary.GetComponent<BoxCollider2D>();
+                 }
+             }*/
             SceneManager.UnloadSceneAsync(currentScene);
-            
+
 
         }
         else
@@ -237,6 +248,7 @@ public class MainMenuController : MonoBehaviour
         //_brightnessLevel = brightnessFloat;
         //brightnessTextValue.text = _brightnessLevel.ToString("0.0");
         AudioListener.volume = AudioFloat;
+
         volumeTextVolume.text = AudioListener.volume.ToString("0.0");
     }
     public void VolumeApply()
@@ -244,6 +256,7 @@ public class MainMenuController : MonoBehaviour
         // Debug.Log(volumeSlider.value);
         // SetVolume(volumeSlider.value);
         // PlayerPrefs.SetFloat("masterVolume", AudioListener.volume);
+        //SaveLoad.instance.Save();
         StartCoroutine(ConfirmationBox());
     }
     public void GameplayApply()
@@ -323,6 +336,7 @@ public class MainMenuController : MonoBehaviour
     public IEnumerator ConfirmationBox()
     {
         confirmationPrompt.SetActive(true);
+        SaveLoad.instance.SavePrefs();
         yield return new WaitForSeconds(2);
         confirmationPrompt.SetActive(false);
     }
@@ -331,5 +345,5 @@ public class MainMenuController : MonoBehaviour
     {
 
     }
-   
+
 }

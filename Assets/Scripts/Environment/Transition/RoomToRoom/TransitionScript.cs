@@ -38,8 +38,8 @@ public class TransitionScript : MonoBehaviour
             //GameObject Cam = GameObject.FindGameObjectWithTag("MainCamera");
             //if (!Cam.GetComponent<CameraFollow>().changing)
             //{
-            other.gameObject.GetComponent<PlayerAttack>().Transition();
-            other.gameObject.GetComponent<PlayerMovement>().Transition();
+           // other.gameObject.GetComponent<PlayerAttack>().Transition();
+           // other.gameObject.GetComponent<PlayerMovement>().Transition();
             //StartCoroutine(Transition());
             //if (InRoomTrans)
            // {

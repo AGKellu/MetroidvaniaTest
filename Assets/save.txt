@@ -1,1 +1,1 @@
-{"SavedHealth":5,"SavedMaxHealth":5,"SavedAmmo":0.30000001192092898,"SavedRoomName":"UnderLayerSaveRoom1"}
+{"SavedHealth":5,"SavedMaxHealth":5,"SavedAmmo":0.30000001192092898,"SavedEffectiveRange":0.5,"SavedVolume":0.0,"SavedRoomName":"UnderLairSaveRoom1","SavedAbleToAttack":true,"SavedAttackUnlockables":[true,true,false,false,false],"SavedMovementUnlockables":[false,false,false,false,false]}
