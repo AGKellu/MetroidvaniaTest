@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using System.IO;
 using System.Collections;
+using Unity.Cinemachine;
 
 using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
@@ -42,6 +43,7 @@ public class MainMenuController : MonoBehaviour
     //public Scene loadGameLevel;
 
     public string loadGameLevel;
+    //[SerializeField] private GameObject CameraManager;
     //[SerializeField] private GameObject noSavedGameDialog = null;
 
     //[Header("Resolution Dropdowns")]
@@ -107,6 +109,7 @@ public class MainMenuController : MonoBehaviour
 
         }
         Player.SetActive(true);
+        //Player.AddComponent<AudioListener>();
         SceneManager.MoveGameObjectToScene(Player, SceneManager.GetSceneByName(_newGameLevel));
         GameObject[] Doors = GameObject.FindGameObjectsWithTag("Door");
         GameObject SpawnDoor = null;
@@ -130,7 +133,19 @@ public class MainMenuController : MonoBehaviour
                 Spawners[i].GetComponent<SpawnerScript>().PlayerCheck(SpawnDoor, false);
             }
         }
-        
+        GameObject Music = GameObject.Find("MusicManager");
+        Music.GetComponent<AudioSource>().volume = AudioListener.volume;
+        Music.GetComponent<AudioSource>().Play();
+        //CameraManager.instance.gameObject.SetActive(true);
+        /*CameraManager.instance.Load();
+        GameObject[] Boundaries = GameObject.FindGameObjectsWithTag("Boundary");
+        foreach (GameObject Boundary in Boundaries)
+        {
+            if (Boundary.scene.name == _newGameLevel)
+            {
+                CameraManager.instance.PlayerFollowCam.GetComponent<CinemachineConfiner2D>().BoundingShape2D = Boundary.GetComponent<BoxCollider2D>();
+            }
+        }*/
         //PlayerMovement.instance.Spawn(false);
         //SceneSwapManager.instance.EnablePlayer();
         SceneManager.UnloadSceneAsync(currentScene);
@@ -167,6 +182,7 @@ public class MainMenuController : MonoBehaviour
 
             }
             Player.SetActive(true);
+           // Player.AddComponent<AudioListener>();
             SceneManager.MoveGameObjectToScene(Player, SceneManager.GetSceneByName(loadGameLevel));
             
             GameObject SaveStation = GameObject.Find("SaveStation");
@@ -176,8 +192,21 @@ public class MainMenuController : MonoBehaviour
 
                 //SaveStation.GetComponent<SaveLoad>().Load();
                 Spawner.GetComponent<SpawnerScript>().PlayerCheck(SaveStation, true);
-                
+
             }
+
+            GameObject Music = GameObject.Find("MusicManager");
+            Music.GetComponent<AudioSource>().volume = AudioListener.volume;
+            Music.GetComponent<AudioSource>().Pause();
+           /* CameraManager.instance.Load();
+            GameObject[] Boundaries = GameObject.FindGameObjectsWithTag("Boundary");
+            foreach (GameObject Boundary in Boundaries)
+            {
+                if (Boundary.scene.name == _newGameLevel)
+                {
+                    CameraManager.instance.PlayerFollowCam.GetComponent<CinemachineConfiner2D>().BoundingShape2D = Boundary.GetComponent<BoxCollider2D>();
+                }
+            }*/
             SceneManager.UnloadSceneAsync(currentScene);
             
 

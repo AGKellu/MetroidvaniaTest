@@ -34,11 +34,13 @@ public class CameraManager : MonoBehaviour
     private bool Working;
     [SerializeField] private CinemachineCamera ShatterCam;
     private bool FoundPlayer;
+    public GameObject PlayerFollowCam;
     private void Awake()
     {
         if (instance == null)
         {
             instance = this;
+            //DontDestroyOnLoad(gameObject);
         }
 
     }
@@ -52,6 +54,13 @@ public class CameraManager : MonoBehaviour
         panCamDown.canceled += ctx => StopMovingUpDown();
 
 
+    }
+    public void Load()
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).gameObject.SetActive(true);
+        }
     }
     void RealStart()
     {

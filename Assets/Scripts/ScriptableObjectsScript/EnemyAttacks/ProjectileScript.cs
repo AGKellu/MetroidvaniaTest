@@ -15,7 +15,7 @@ public class ProjectileScript : MonoBehaviour
 
     void Start()
     {
-        Destroy(gameObject, 2);
+        Destroy(this.gameObject, 2);
         //Debug.Log(mousePos);
         /*mainCam = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
         Vector3 direction = mousePos - transform.position;
@@ -55,16 +55,18 @@ public class ProjectileScript : MonoBehaviour
         else if (attackHitbox.gameObject.CompareTag("Door") && BelongsTo.CompareTag("Player"))
         {
 
-            attackHitbox.gameObject.GetComponent<DoorScript>().OpenDoor(OpensFire, OpensIce);
+            attackHitbox.gameObject.GetComponent<DoorScript>().OpenDoor(OpensFire, OpensIce, false);
             Destroy(gameObject, 0);
         }
     }
     void OnTriggerExit2D(Collider2D rangeCircle)
     {
+       // Debug.Log(rangeCircle.gameObject.name);
         if (rangeCircle.gameObject.name == "RangeCircle")
         {
-            //Debug.Log("Leaving effective range.\nDestroy.");
-            Destroy(gameObject);
+            Debug.Log("Leaving effective range.\nDestroy.");
+            Destroy(this.gameObject, 0);
+            return;
         }
     }
 }
