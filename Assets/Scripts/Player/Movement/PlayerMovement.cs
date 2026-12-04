@@ -3,7 +3,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
-
+using System.Collections;
+using System.Collections.Generic;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Actions")]
@@ -644,7 +645,20 @@ public class PlayerMovement : MonoBehaviour
         }
         if (OnElevator)
         {
-            
+            List<Collider2D> colliders = new List<Collider2D>();
+            Collider2D myCollider = gameObject.GetComponent<BoxCollider2D>();
+            int count = myCollider.GetContacts(colliders);
+            for (int i = 0; i < count; i++)
+            {
+                if (colliders[i].name.Contains("Staircase"))
+                {
+                    colliders[i].gameObject.transform.GetChild(0).GetComponent<TransitionScript>().CoolTrans();
+                }
+                //Debug.Log(colliders[i].name);
+            }
+
+            //Collider2D[] touchingcolliders = gameObject.GetComponent<BoxCollider2D>();
+            Debug.Log("Move to next scene");
         }
         else
         {
@@ -830,7 +844,7 @@ public class PlayerMovement : MonoBehaviour
         CanMoveCam = false;
     }
     */
-    public void Transition()
+    /*public void Transition()
     {
         // Values.speed = Speed;
         //Values.JumpForce = JumpForce;
@@ -838,7 +852,7 @@ public class PlayerMovement : MonoBehaviour
         //Values.JumpCount = JumpCount;
         //Values.currentRotation = transform.localScale;
         //TransitionPanel.GetComponent<Animator>().SetTrigger("Start");
-    }
+    }*/
     public void GrabLedge()
     {
         if (Unlockables[3] == true)
@@ -859,5 +873,27 @@ public class PlayerMovement : MonoBehaviour
     //{
     //  Debug.Log(coll.gameObject.name);
     //}
+    public void StopAllMovement()
+    {
+        ableToMove = false;
+        InputSystem.actions.FindActionMap("Move").Disable();
+        PlayerRB.gravityScale = 0;
+        PlayerRB.linearVelocity = new Vector3(0, 0, 0);
+        //foreach (AnimatorControllerParameter state in PlayerAnim.parameters)
+        //{
+        //if ()
+        //PlayerAnim.SetBool(state.name, false);
+        //}
+        PlayerAnim.speed = 0;
+        
+        //PlayerAnim.GetCurrentAnimatorClipInfo(0);
+    }
+    public void AllowMovement()
+    {
+        ableToMove = true;
+        InputSystem.actions.FindActionMap("Move").Enable();
+        PlayerRB.gravityScale = 1;
+        PlayerAnim.speed = 1;
+    }
 
 }

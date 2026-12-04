@@ -79,6 +79,37 @@ public class CameraManager : MonoBehaviour
         }
         startingTrackedObjectOffset = positionComposer.TargetOffset;
     }
+    public void Cutscene(Transform cutsceneTargetTransform)
+    {
+
+        InputSystem.actions.FindActionMap("Move").Disable();
+        PlayerMovement.instance.ableToMove = false;
+        InputSystem.actions.FindActionMap("Attacks").Disable();
+        for (int i = 0; i < allCams.Length; i++)
+        {
+            //allCams[i].Follow = GameObject.FindGameObjectWithTag("Follower").transform;
+            allCams[i].Follow = cutsceneTargetTransform;
+            if (allCams[i].gameObject.name.Contains("Follow"))
+            {
+                currentCam = allCams[i];
+                positionComposer = currentCam.GetComponent<CinemachinePositionComposer>();
+
+                //FollowTarget = GameObject.FindGameObjectWithTag("Follower");
+                //currentCam.Follow = FollowTarget.transform;
+                FollowTarget = cutsceneTargetTransform.gameObject;
+                currentCam.Follow = cutsceneTargetTransform;
+            }
+        }
+        startingTrackedObjectOffset = positionComposer.TargetOffset;
+    }
+    public void EndCutscene()
+    {
+        
+        InputSystem.actions.FindActionMap("Move").Enable();
+        PlayerMovement.instance.ableToMove = true;
+        InputSystem.actions.FindActionMap("Attacks").Enable();
+    }
+    
     public void Shake(Vector3 direction)
     {
         PlayerMovement.instance.GetComponent<CinemachineImpulseSource>().GenerateImpulseWithVelocity(direction);
@@ -86,9 +117,9 @@ public class CameraManager : MonoBehaviour
     public IEnumerator Shatter(float Frames)
     {
         ShatterCam.Priority = 2;
-        Time.timeScale = .50f;
+        //Time.timeScale = .50f;
         yield return new WaitForSecondsRealtime(60 / 60);
-        Time.timeScale = 1;
+        //Time.timeScale = 1;
     }
     private void StartCamPan(bool Direction)
     {

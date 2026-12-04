@@ -12,8 +12,9 @@ public class PlayerCloneCollider : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //Destroy(gameObject, 3);
         playerTransformPos = transform.position;
-        Debug.Log(playerTransformPos);
+        //Debug.Log(playerTransformPos);
         if (direction.x < 0)
         {
             RealDir = -transform.right;
@@ -48,6 +49,11 @@ public class PlayerCloneCollider : MonoBehaviour
 
         }
     }
+    //void OnDestroy()
+    //{
+        //PlayerAttack.instance.invisible = false;
+        //PlayerAttack.instance.inCooldown = false;
+    //}
     //void
     //check if trigger enter anything, stop moving (dashing = false) 
 }

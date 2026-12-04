@@ -24,8 +24,14 @@ public class AimScript : MonoBehaviour
         PlayerInput inputComponent = PlayerAttack.instance.gameObject.GetComponent<PlayerInput>();
         if (Gamepad.current != null)
         {
-            
-        inputComponent.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
+
+            inputComponent.SwitchCurrentControlScheme("Gamepad", Gamepad.current);
+            ControllerAiming = true;
+        }
+        else
+        {
+            //inputComponent.SwitchCurrentControlScheme("Keyboard");
+            ControllerAiming = false;
         }
         AimMovement = InputSystem.actions.FindAction("Attacks/AimMovement");
         InputSystem.onDeviceChange += OnDeviceChange;
