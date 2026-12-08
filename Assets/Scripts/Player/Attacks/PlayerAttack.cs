@@ -109,6 +109,13 @@ public class PlayerAttack : MonoBehaviour
     Normal Shot (just put Able to attack to true)
     */
     //Normal unlockables are both maxHealth++ and ammo-- pickups (E tanks and )
+    //1, .5f, .3f, .25f, .2f, .1667f
+    //shoot 1 time before reload
+    //shoot 2 times before reload
+    //shoot 3 times before reload
+    //shoot 4 times before reload
+    //shoot 5 times before reload
+    //shoot 6 times before reload
 
 
     //when getting a new health mask, HealthMasks.Add(newMask);
