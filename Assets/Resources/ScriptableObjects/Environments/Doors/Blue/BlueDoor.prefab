@@ -45,7 +45,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d862219d247c87241992dd7507be76c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionScript
-  RoomToLoad: TestScene
+  DoorToSpawnTo: 0
+  _sceneToLoad:
+    _sceneAsset: {fileID: 0}
+    _sceneName: 
+  CurrentDoorPosition: 0
   nowPosition: {x: -4.05, y: -0.05, z: 0}
 --- !u!61 &6391437278500939696
 BoxCollider2D:
@@ -178,12 +182,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 15
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5314613553315075923, guid: 086ebff0684e60a4d92dfb55de0746de, type: 3}
+  m_Sprite: {fileID: 1429075169796526323, guid: 4f6230eb2e92a9c459d4b2a73af51f09, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_DrawMode: 1
+  m_Size: {x: 0.5, y: 0.75}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -226,10 +230,10 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.32, y: 0.64}
-    newSize: {x: 1, y: 1}
+    oldSize: {x: 1.24, y: 1.43}
+    newSize: {x: 0.5, y: 0.75}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 1
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 0.35, y: 0.75}
@@ -270,4 +274,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorScript
   NormalDoor: 1
   FireDoor: 0
-  IceBool: 0
+  IceDoor: 0
+  BreakableDoor: 0
+  BreakableDoorInt: 0
