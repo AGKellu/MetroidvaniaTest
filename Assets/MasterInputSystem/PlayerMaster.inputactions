@@ -68,6 +68,17 @@
                 },
                 {
                     "name": "",
+                    "id": "5ea6dcaf-78f6-4f1e-96ac-f7b094a42ee1",
+                    "path": "<Gamepad>/leftStick/left",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "WalkLeft",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "2e7bb52d-3a91-4de0-b876-d64a172b05e9",
                     "path": "<Keyboard>/d",
                     "interactions": "",
@@ -81,6 +92,17 @@
                     "name": "",
                     "id": "4dcd49c8-a8d9-4b01-8f27-74c5d9283e21",
                     "path": "<Gamepad>/dpad/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "WalkRight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "296ce39d-d2e2-4203-99a6-65f767252bab",
+                    "path": "<Gamepad>/leftStick/right",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

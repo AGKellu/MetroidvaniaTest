@@ -58,7 +58,7 @@ public class SaveStation : MonoBehaviour
         if (coll.gameObject.CompareTag("Player"))
         {
             SaveCanvas.SetActive(false);
-            if (PlayerMovement.instance.Unlockables[2] == true)
+            if (PlayerMovement.instance.MovementUnlockables[2] == true)
             {
                 PlayerMovement.instance.AvailableJumps = 2;
             }

@@ -14,6 +14,9 @@ public class PlayerMovement : MonoBehaviour
     private InputAction Jump;
     private InputAction Slide;
     private InputAction CamToggle;
+    private InputAction OpenMenu;
+
+    //private InputAction OpenMenu;
 
     [Header("Player Components")]
     private Animator PlayerAnim;
@@ -52,7 +55,8 @@ public class PlayerMovement : MonoBehaviour
     //private bool falling;
 
     [SerializeField]
-    public bool[] Unlockables;
+    public bool[] MovementUnlockables;
+    public bool[] MiscUnlockables;
     public static PlayerMovement instance;
     private GameObject Spawner;
 
@@ -76,13 +80,18 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private bool LastGroundIsLedge;
     //[SerializeField] private GameObject TransitionPanel;
     /*
-    Unlockables are:
+    Movement Unlockables are:
     Slide
     Wall Jump
     Double Jump
         When double jump gets unlocked, set unlocked [2] to true, then set available jumps to 2
-    Ledge Grab
+    
+    
+    */
+    /*
+    Misc Unlockables are:
     Slam
+    Ledge Grab
     */
     void Awake()
     {
@@ -103,15 +112,17 @@ public class PlayerMovement : MonoBehaviour
         moveActionRight.performed += ctx => StartMovingRight();
         moveActionLeft = InputSystem.actions.FindAction("Move/WalkLeft");
         moveActionLeft.performed += ctx => StartMovingLeft();
-       // moveActionCrouch = InputSystem.actions.FindAction("Move/Crouch");
-       // moveActionCrouch.performed += ctx => StartCrouching();
-       // moveActionCrouch.canceled += ctx => EndCrouch();
+        // moveActionCrouch = InputSystem.actions.FindAction("Move/Crouch");
+        // moveActionCrouch.performed += ctx => StartCrouching();
+        // moveActionCrouch.canceled += ctx => EndCrouch();
         Jump = InputSystem.actions.FindAction("Move/Jump");
         Jump.performed += ctx => StartJump();
         Jump.canceled += ctx => EndUpwardMomentum();
         Slide = InputSystem.actions.FindAction("Move/Slide");
         Slide.performed += ctx => StartSlide();
         Slide.canceled += ctx => EndSlide();
+        OpenMenu = InputSystem.actions.FindAction("UI/PauseMenu");
+        OpenMenu.performed += ctx => ToggleMenu();
         //CamToggle = InputSystem.actions.FindAction("Camera/Toggle");
         //CamToggle.performed += ctx => ToggleCamera();
         //CamToggle.canceled += ctx => EndToggleCamera();
@@ -131,6 +142,14 @@ public class PlayerMovement : MonoBehaviour
         gripping = false;
         Grounded = true;
         //PlayerAnim.SetBool("Idle", true);
+    }
+    void ToggleMenu()
+    {
+        if (!AimingScript.Aiming)
+        {
+            
+        InGameMenuController.instance.ToggleMenu();
+        }
     }
     public void Recoil()
     {
@@ -308,7 +327,8 @@ public class PlayerMovement : MonoBehaviour
     {
         if (moveActionRight.WasReleasedThisFrame())
         {
-            if (!MovingLeft && !sliding && !AimingScript.Aiming)
+            //if (!MovingLeft && !sliding && !AimingScript.Aiming)
+            if (!MovingLeft && !sliding)
             {
                 PlayerAnim.SetBool("Running", false);
                 PlayerAnim.SetBool("Idle", true);
@@ -323,7 +343,8 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (moveActionLeft.WasReleasedThisFrame())
         {
-            if (!MovingRight && !sliding && !AimingScript.Aiming)
+            //if (!MovingRight && !sliding && !AimingScript.Aiming)
+            if(!MovingRight && !sliding)
             {
                 PlayerAnim.SetBool("Running", false);
                 PlayerAnim.SetBool("Idle", true);
@@ -425,7 +446,15 @@ public class PlayerMovement : MonoBehaviour
                 {
 
                     PlayerRB.linearVelocityX = Speed;
+                    
+                    //Debug.Log(PlayerRB.linearVelocityX);
                     //Debug.Log("Move normal speed");
+                }
+                 if (AimingScript.Aiming)
+                {
+                    PlayerRB.linearVelocityX = Speed / 2;
+                    
+                    //Debug.Log(PlayerRB.linearVelocityX);
                 }
 
 
@@ -456,7 +485,13 @@ public class PlayerMovement : MonoBehaviour
                 else if (!slamming)
                 {
                     PlayerRB.linearVelocityX = -Speed;
+                    //Debug.Log(PlayerRB.linearVelocityX);
                     //Debug.Log("Move normal speed");
+                }
+                 if (AimingScript.Aiming)
+                {
+                    PlayerRB.linearVelocityX = -Speed / 2;
+                    //Debug.Log(PlayerRB.linearVelocityX);
                 }
                 //else 
                 // {
@@ -612,7 +647,7 @@ public class PlayerMovement : MonoBehaviour
                 gripping = false;
                 PlayerRB.gravityScale = 1;
             }
-            else if (!Grounded && Unlockables[4] == true)
+            else if (!Grounded && MiscUnlockables[0] == true)
             {
                 slamming = true;
                 PlayerRB.gravityScale = 4f;
@@ -678,7 +713,7 @@ public class PlayerMovement : MonoBehaviour
                     }
 
                 }
-                else if (Unlockables[2] == true && (JumpCount < AvailableJumps))
+                else if (MovementUnlockables[2] == true && (JumpCount < AvailableJumps))
                 {
                     PlayerRB.AddForce(transform.up * JumpForce, ForceMode2D.Impulse);
                     PlayerAnim.SetBool("Idle", false);
@@ -732,7 +767,7 @@ public class PlayerMovement : MonoBehaviour
 
     void StartSlide()
     {
-        if (Grounded && !PlayerAttack.instance.attacking && Unlockables[0] == true)
+        if (Grounded && !PlayerAttack.instance.attacking && MovementUnlockables[0] == true)
         {
             if (transform.localScale.x == 1)
             {
@@ -758,7 +793,7 @@ public class PlayerMovement : MonoBehaviour
 
     void EndSlide()
     {
-        if (Grounded && !PlayerAttack.instance.attacking && Unlockables[0] == true)
+        if (Grounded && !PlayerAttack.instance.attacking && MovementUnlockables[0] == true)
         {
             ableToMove = true;
             sliding = false;
@@ -855,7 +890,7 @@ public class PlayerMovement : MonoBehaviour
     }*/
     public void GrabLedge()
     {
-        if (Unlockables[3] == true)
+        if (MiscUnlockables[1] == true)
         {
 
             gripping = true;

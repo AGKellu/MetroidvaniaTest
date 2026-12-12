@@ -20,7 +20,7 @@ public class PlayerAttack : MonoBehaviour
     public ScriptableObjectScript currentAttack;
     public ScriptableObjectScript MeleeAttackSO;
     public ScriptableObjectScript Normal;
-   // [SerializeField] private int SpellHeldFrames = 0;
+    // [SerializeField] private int SpellHeldFrames = 0;
     // [SerializeField] private bool healing;
     [SerializeField] private string[] SpellBook;
     [SerializeField] private string currentSpell;
@@ -35,7 +35,8 @@ public class PlayerAttack : MonoBehaviour
     public bool casting = false;
     public int Health;
     public int maxHealth;
-    public float ammo;
+    public int ammo;
+    public int maxAmmo;
     //start ammo is .3f
     //private float maxAmmo;
     public bool reloading;
@@ -64,18 +65,21 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Material flashMaterial;
     [SerializeField] private float duration;
     private SpriteRenderer PlayerRenderer;
-    public Image ShotBarImage;
+    //public Image ShotBarImage;
     //public GameObject Camera;
     //set camera
     //[SerializeField] private GameObject[] HealthMasks;
-    [SerializeField] private GameObject FirstMask;
+    /*[SerializeField] private GameObject FirstMask;
     [SerializeField] private GameObject SecondMask;
     [SerializeField] private GameObject ThirdMask;
     [SerializeField] private GameObject FourthMask;
     [SerializeField] private GameObject FifthMask;
+    */
+    public GameObject AmmoBG;
     [SerializeField] private GameObject Fireball;
     // [SerializeField] private GameObject Shot;
-    public bool[] Unlockables;
+    public bool[] OffensiveUnlockables;
+    public bool[] DefensiveUnlockables;
     [SerializeField] private GameObject MeleeHB;
     [SerializeField] private GameObject[] AbilityUIBoxes;
     public static PlayerAttack instance;
@@ -101,27 +105,21 @@ public class PlayerAttack : MonoBehaviour
     //[SerializeField] private bool healing = false;
     // [SerializeField] private int healingFrames = 0;
     /*
-    Unlockables are:
-    Clone
+    Offensive Unlockables are:
     Dash
-    KEF
     Long Beam (just put effective range to 1 or 1.25)
     Normal Shot (just put Able to attack to true)
     */
-    //Normal unlockables are both maxHealth++ and ammo-- pickups (E tanks and )
-    //1, .5f, .3f, .25f, .2f, .1667f
-    //shoot 1 time before reload
-    //shoot 2 times before reload
-    //shoot 3 times before reload
-    //shoot 4 times before reload
-    //shoot 5 times before reload
-    //shoot 6 times before reload
+    /*
+    Defensive Unlockables are 
+    Clone 
+    KEF
+    */
+    //Normal upgrades are both maxHealth++ and ammo-- pickups (E tanks and Missile Tanks)
+    //Start at 3 Health, end at 5 for demo
+    //Start at 1 Ammo, end at 3 for demo
 
 
-    //when getting a new health mask, HealthMasks.Add(newMask);
-    //private int MaskInt = 0;
-    //private int HealthInt = 0;
-    // [SerializeField] public PlayerSOScript Values;
     private InputAction VolumeControl;
     void Awake()
     {
@@ -150,6 +148,8 @@ public class PlayerAttack : MonoBehaviour
         ShootSpell.performed += ctx => CastSpell();
         ShootSpell.canceled += ctx => EndCast();
 
+        InGameMenuController.instance.SetHealth();
+        InGameMenuController.instance.SetAmmo();
         //Cast.canceled += ctx => EndSpell();
         // Melee.performed += ctx => StartFireSpell1();
         // Melee.canceled += ctx => SpellCheck();
@@ -176,7 +176,7 @@ public class PlayerAttack : MonoBehaviour
         //Camera = GameObject.FindGameObjectWithTag("MainCamera");
 
     }
-    
+
     public void TakeDamage(int AttackDamage)
     {
         if (!invuln)
@@ -200,7 +200,27 @@ public class PlayerAttack : MonoBehaviour
             AnimatorClipInfo[] clipInfo = PlayerAnim.GetCurrentAnimatorClipInfo(0);
             string currentClipName = clipInfo[0].clip.name;
             PlayerAnim.SetBool(currentClipName, false);
-            if (Health == 4)
+
+            for (int i = AttackDamage; i > 0; i--)
+            {
+                //Debug.Log(i);
+                //InGameMenuController.instance.TakeDamage(AttackDamage);
+                InGameMenuController.instance.TakeDamage(Health);
+            }
+            if (Health > 0)
+            {
+
+                PlayerAnim.SetTrigger("Damaged");
+            }
+            else if (Health <= 0)
+            {
+                PlayerAnim.SetTrigger("Dead");
+                Destroy(gameObject, 5);
+            }
+
+            //InGameMenuController.instance.HealthBG.transfrom.GetChild(Health).GetComponent<Image>().color = new Color 
+            //When taking damage, set InGameMenuController.instance.HealthBG(ChildCount-1).GetComponent<Image>().color = new Color(black)
+            /*if (Health == 4)
             {
 
                 FirstMask.GetComponent<Animator>().SetBool("Healed", false);
@@ -249,7 +269,7 @@ public class PlayerAttack : MonoBehaviour
                 PlayerAnim.SetTrigger("Dead");
                 FifthMask.GetComponent<Animator>().SetTrigger("Broken");
                 Destroy(gameObject, 5);
-            }
+            }*/
 
             invuln = true;
             StartCoroutine(Flash());
@@ -276,24 +296,24 @@ public class PlayerAttack : MonoBehaviour
             //LowerBody.GetComponent<SpriteRenderer>().enabled = true;
             //PlayerRenderer.enabled = false;
             //  PlayerAnim.SetBool("Aiming", true);
-            PlayerMovement.instance.ableToMove = false;
+            //PlayerMovement.instance.ableToMove = false;
         }
     }
     void EndAiming()
     {
-        if (PlayerMovement.instance.Grounded  && ableToAttack)
+        if (PlayerMovement.instance.Grounded && ableToAttack)
         {
-            
-        //Aiming = false;
-        //AimRay.SetActive(false);
-        //PlayerRenderer.enabled = true;
-        //PlayerAnim.SetBool("Idle", true);
-        AimingScript.EndAim();
-        //PlayerAnim.speed = 1;
-        //UpperBody.GetComponent<SpriteRenderer>().enabled = false;
-        //LowerBody.GetComponent<SpriteRenderer>().enabled = false;
-        //PlayerAnim.SetBool("")
-        PlayerMovement.instance.ableToMove = true;
+
+            //Aiming = false;
+            //AimRay.SetActive(false);
+            //PlayerRenderer.enabled = true;
+            //PlayerAnim.SetBool("Idle", true);
+            AimingScript.EndAim();
+            //PlayerAnim.speed = 1;
+            //UpperBody.GetComponent<SpriteRenderer>().enabled = false;
+            //LowerBody.GetComponent<SpriteRenderer>().enabled = false;
+            //PlayerAnim.SetBool("")
+            PlayerMovement.instance.ableToMove = true;
         }
     }
     // Update is called once per frame
@@ -313,8 +333,13 @@ public class PlayerAttack : MonoBehaviour
             }
 
         }
-
-        if (!attacking && ShotBarImage.fillAmount <= 1.0f && reloading)
+        /*if (!attacking && reloading)
+        {
+        AmmoBG.transform.GetChild(ammo).image.fillAmount+=0.1f;
+        if (AmmoBG.) 
+        }
+        */
+        /*if (!attacking && ShotBarImage.fillAmount <= 1.0f && reloading)
         {
 
             ShotBarImage.fillAmount += .01f;
@@ -322,8 +347,29 @@ public class PlayerAttack : MonoBehaviour
             {
                 reloading = false;
             }
-        }
+        }*/
+        if (!attacking && reloading)
+        {
+            //foreach (Transform child in AmmoBG.transform)
+            //{
+                AmmoBG.transform.GetChild(ammo).GetComponent<Image>().fillAmount += 0.01f;
+                if (AmmoBG.transform.GetChild(ammo).GetComponent<Image>().fillAmount == 1)
+                {
+                    ammo++;
+              //      Debug.Log("one more ammo");
+                }
+                
+            //}
 
+            if (ammo == maxAmmo)
+            {
+                reloading = false;
+                if (InGameMenuController.instance.reloadingOutOfMenu)
+                {
+                    InGameMenuController.instance.reloadingOutOfMenu = false;
+                }
+            }
+        }
         else if (invuln)
         {
             InvulFrames++;
@@ -401,22 +447,26 @@ public class PlayerAttack : MonoBehaviour
 
     }
 
-    void Attack()
+    /*void Attack()
     {
         if (!attacking && ableToAttack)
         {
-            if (ShotBarImage.fillAmount >= ammo)
+            if (ammo > 0)
             {
-                /*ShotBarImage.fillAmount -= ammo;
-                reloading = false;
+                //ShotBarImage.fillAmount -= ammo;
+
+                //ammo--;
+                //InGameMenuController.instance.UpdateAmmo(ammo);
+                //AmmoBG.transform.GetChild(ammo).GetComponent<Image>().fillAmount = 0;
+                //reloading = false;
                 //}
-                PlayerMovement.instance.ableToMove = false;
+                //PlayerMovement.instance.ableToMove = false;
                 if (PlayerMovement.instance.Grounded)
                 {
                     gameObject.GetComponent<Rigidbody2D>().linearVelocityX = 0;
                 }
                 currentAttack = Normal;
-                attacking = true;
+                //attacking = true;
                 if (!PlayerMovement.instance.MovingLeft && !PlayerMovement.instance.MovingRight)
                 {
                     PlayerAnim.SetBool("Idle", false);
@@ -433,12 +483,25 @@ public class PlayerAttack : MonoBehaviour
                 {
                     attacking = true;
                     AimingScript.Shoot();
-                }*/
-                currentAttack= Normal;
-                AimingScript.Shoot();
+                }
+                //currentAttack= Normal;
+                //AimingScript.Shoot();
             }
         }
+    }*/
+    void Attack()
+    {
+        if (!attacking && ableToAttack)
+        {
+            if (ammo > 0)
+            {
+
+                AimingScript.Shoot();
+            }
+            //currentAttack = Normal;
+        }
     }
+
     void MeleeAttack()
     {
         if (!attacking && ableToMelee && !Aim.IsPressed() && PlayerMovement.instance.Grounded)
@@ -457,7 +520,7 @@ public class PlayerAttack : MonoBehaviour
             else
             {
                 attacking = true;
-                
+
                 PlayerAnim.SetBool(currentClipName, false);
                 PlayerAnim.Play("ShootMelee");
                 MeleeHB.SetActive(true);
@@ -563,8 +626,8 @@ public class PlayerAttack : MonoBehaviour
         }
         else
         {
-            
-        PlayerMovement.instance.ableToMove = true;
+
+            PlayerMovement.instance.ableToMove = true;
         }
         MeleeHB.SetActive(false);
         // Debug.Log(Aim.IsPressed());
@@ -581,9 +644,24 @@ public class PlayerAttack : MonoBehaviour
         }
         attacking = false;
         //Debug.Log("Attack Ended");
-        yield return new WaitForSeconds(2);
+        if (currentAttack == MeleeAttackSO)
+        {
 
-        reloading = true;
+        }
+        else
+        {
+            //Debug.Log("Why");
+            yield return new WaitForSeconds(2);
+            if (InGameMenuController.instance.PlayerAbilityScreen.activeSelf)
+            {
+                InGameMenuController.instance.reloadingOutOfMenu = true;
+            }
+            else
+            {
+                
+            reloading = true;
+            }
+        }
         /*if (QueueLeftTurn)
         {
             transform.localScale = new Vector3(-1, 1, 1);
@@ -683,17 +761,17 @@ public class PlayerAttack : MonoBehaviour
         if (!attacking && ableToAttack && !inCooldown)
         {
             //Debug.Log(SpellBook[SpellInt]);
-            if (Unlockables[SpellInt] == true)
+            if (OffensiveUnlockables[SpellInt] == true || DefensiveUnlockables[SpellInt] == true)
             {
                 if (SpellInt == 0)
                 {
-                   // if (Unlockables[SpellInt] == true)
+                    // if (Unlockables[SpellInt] == true)
                     //{
-                        GameObject PlayerClone = Instantiate(ClonePlayer, transform.position, Quaternion.identity);
+                    GameObject PlayerClone = Instantiate(ClonePlayer, transform.position, Quaternion.identity);
                     PlayerClone.transform.rotation = transform.rotation;
                     invisible = true;
                     //inCooldown = true;
-                        Destroy(PlayerClone, 3);
+                    Destroy(PlayerClone, 3);
                     //}
 
                     //make player invisible to enemies 
@@ -715,11 +793,11 @@ public class PlayerAttack : MonoBehaviour
                     GameObject PlayerClone = Instantiate(ClonePlayer, transform.position, Quaternion.identity);
                     //if (transform.rotation == Quaternion.Euler(0, 180, 0))
                     //{
-                        PlayerClone.GetComponent<PlayerCloneCollider>().direction = transform.right;
+                    PlayerClone.GetComponent<PlayerCloneCollider>().direction = transform.right;
                     //}
                     //else if (transform.rotation == Quaternion.Euler(0, 0, 0))
                     //{
-                      //  PlayerClone.GetComponent<PlayerCloneCollider>().direction = new Vector3(1,0, 0);
+                    //  PlayerClone.GetComponent<PlayerCloneCollider>().direction = new Vector3(1,0, 0);
                     //}
                     PlayerClone.transform.rotation = transform.rotation;
                     gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, 0);
@@ -757,7 +835,7 @@ public class PlayerAttack : MonoBehaviour
 
 
 
-    
+
 
 
     void OnCollisionEnter2D(Collision2D other)
@@ -776,29 +854,29 @@ public class PlayerAttack : MonoBehaviour
 
 
         }
-        else if (other.gameObject.CompareTag("Spike"))
-        {
-            TakeDamage(1);
-            //TPToSafety();
-        }
+        //else if (other.gameObject.CompareTag("Spike"))
+        //{
+        //  TakeDamage(1);
+        //TPToSafety();
+        //}
 
 
 
     }
-   /* public void Transition()
-    {
-        //Values.Health = Health;
-        //Values.maxHealth = maxHealth;
-        //Values.Mana = Mana;
-        //Values.ManaMax = ManaMax;
-        //Values.currentAttack = currentAttack;
-        //Values.Spell1 = Spell1;
-        //hfeiuheuihfe
-        //Values.Normal = Normal;
-        //Values.ableToAttack = ableToAttack;
-        //Values.currentTransform = transform.position;
-        //Destroy(gameObject, 0);
-        //Debug.Log(Values.currentTransform);
-    }*/
+    /* public void Transition()
+     {
+         //Values.Health = Health;
+         //Values.maxHealth = maxHealth;
+         //Values.Mana = Mana;
+         //Values.ManaMax = ManaMax;
+         //Values.currentAttack = currentAttack;
+         //Values.Spell1 = Spell1;
+         //hfeiuheuihfe
+         //Values.Normal = Normal;
+         //Values.ableToAttack = ableToAttack;
+         //Values.currentTransform = transform.position;
+         //Destroy(gameObject, 0);
+         //Debug.Log(Values.currentTransform);
+     }*/
 
 }

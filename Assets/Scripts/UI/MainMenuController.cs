@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Collections;
 using Unity.Cinemachine;
-
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
@@ -55,7 +55,12 @@ public class MainMenuController : MonoBehaviour
     [Header("Player")]
     [SerializeField] private PlayerSOScript Values;
     [SerializeField] private GameObject Player;
+    [Header("Buttons")]
+    [SerializeField] private GameObject NewGameButton;
+    [SerializeField] private GameObject GraphicsButton;
+    [SerializeField] private GameObject GraphicsApplyButton;
 
+    //[SerializeField] private GameObject 
 
     //[Header("Hate")]
     //public GameObject PlayerFighter;
@@ -82,7 +87,30 @@ public class MainMenuController : MonoBehaviour
         //Debug.Log(SaveLoad.instance.SetFloat());
         //AudioListener.volume = SaveLoad.instance.SetFloat();
         SaveLoad.instance.LoadPrefs();
+        EventSystem.current.SetSelectedGameObject(NewGameButton);
+
     }
+    public void SetMenu(GameObject SelectedGameObject)
+    {
+        EventSystem.current.SetSelectedGameObject(SelectedGameObject);
+    }
+    /*public void SetMenu(string menuName)
+    {
+        if (menuName == "Main")
+        {
+            EventSystem.current.SetSelectedGameObject(NewGameButton);
+        }
+        if (menuName == "Options")
+        {
+            EventSystem.current.SetSelectedGameObject(GraphicsButton);
+
+        }
+        if (menuName == "GraphicsOptions")
+        {
+            EventSystem.current.SetSelectedGameObject(GraphicsApplyButton);
+        }
+        
+    }*/
 
     public void SetResolution(int resolutionIndex)
     {

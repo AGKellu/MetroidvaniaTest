@@ -13,7 +13,7 @@ public class AimScript : MonoBehaviour
     [SerializeField] GameObject Line;
 
     [Header("Misc")]
-    [SerializeField] Image ShotBarImage;
+    //[SerializeField] Image ShotBarImage;
     public bool ControllerAiming;
     private InputAction AimMovement;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -94,14 +94,14 @@ public class AimScript : MonoBehaviour
     public void Aim()
     {
         Aiming = true;
-        PlayerMovement.instance.ableToMove = false;
+        /*PlayerMovement.instance.ableToMove = false;
         PlayerMovement.instance.MovingLeft = false;
         PlayerMovement.instance.MovingRight = false;
         PlayerMovement.instance.gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, 0);
         if (PlayerMovement.instance.MovingRight)
         {
             Debug.Log("Stop");
-        }
+        }*/
         AimRay.SetActive(true);
         Line.SetActive(true);
     }
@@ -110,7 +110,7 @@ public class AimScript : MonoBehaviour
         Aiming = false;
         AimRay.SetActive(false);
         Line.SetActive(false);
-        PlayerMovement.instance.ableToMove = true;
+        //PlayerMovement.instance.ableToMove = true;
         if (!PlayerMovement.instance.MovingLeft && !PlayerMovement.instance.MovingRight)
         {
             PlayerAttack.instance.PlayerAnim.SetBool("Idle", true);
@@ -126,9 +126,26 @@ public class AimScript : MonoBehaviour
         {
             //if (ShotBarImage.fillAmount >= ammo)
             //{
-
-            ShotBarImage.fillAmount -= PlayerAttack.instance.ammo;
+            //ShotBarImage.fillAmount -= PlayerAttack.instance.ammo;
+            PlayerAttack.instance.ammo--;
+            PlayerAttack.instance.AmmoBG.transform.GetChild(PlayerAttack.instance.ammo).GetComponent<Image>().fillAmount = 0;
+            //PlayerMovement.instance.ableToMove = false;
             PlayerAttack.instance.reloading = false;
+            PlayerAttack.instance.currentAttack = PlayerAttack.instance.Normal;
+            if (PlayerMovement.instance.Grounded)
+                {
+                    PlayerMovement.instance.gameObject.GetComponent<Rigidbody2D>().linearVelocityX = 0;
+                }
+                //currentAttack = Normal;
+                //attacking = true;
+                if (!PlayerMovement.instance.MovingLeft && !PlayerMovement.instance.MovingRight)
+                {
+                    PlayerAttack.instance.PlayerAnim.SetBool("Idle", false);
+                }
+                else
+                {
+                    PlayerAttack.instance.PlayerAnim.SetBool("Running", false);
+                }
             GameObject Projectile = Instantiate(Shot, PlayerAttack.instance.gameObject.transform.position, UpperBody.transform.rotation);
             //GameObject Projectile = Instantiate(Shot, new Vector2(UpperBody.transform.position.x - .25f, UpperBody.transform.position.y - .1f), Shot.transform.rotation);
             Projectile.GetComponent<ProjectileScript>().BelongsTo = PlayerAttack.instance.gameObject;

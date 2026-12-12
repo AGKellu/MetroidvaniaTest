@@ -81,14 +81,16 @@ public class CameraManager : MonoBehaviour
     }
     public void Cutscene(Transform cutsceneTargetTransform)
     {
-
+        
         InputSystem.actions.FindActionMap("Move").Disable();
         PlayerMovement.instance.ableToMove = false;
         InputSystem.actions.FindActionMap("Attacks").Disable();
-        for (int i = 0; i < allCams.Length; i++)
+        
+        /*for (int i = 0; i < allCams.Length; i++)
         {
             //allCams[i].Follow = GameObject.FindGameObjectWithTag("Follower").transform;
             allCams[i].Follow = cutsceneTargetTransform;
+            //Debug.Log(allCams[i].gameObject.name);
             if (allCams[i].gameObject.name.Contains("Follow"))
             {
                 currentCam = allCams[i];
@@ -99,7 +101,7 @@ public class CameraManager : MonoBehaviour
                 FollowTarget = cutsceneTargetTransform.gameObject;
                 currentCam.Follow = cutsceneTargetTransform;
             }
-        }
+        }*/
         startingTrackedObjectOffset = positionComposer.TargetOffset;
     }
     public void EndCutscene()

@@ -50,7 +50,7 @@ public class ElevatorScript : MonoBehaviour
                PlayerMovement.instance.OnElevator = false;
 PlayerMovement.instance.gameObject.GetComponent<Rigidbody2D>().gravityScale = 1;
                 
-            if (PlayerMovement.instance.Unlockables[2])
+            if (PlayerMovement.instance.MovementUnlockables[2])
             {
                 PlayerMovement.instance.AvailableJumps = 2;
             }

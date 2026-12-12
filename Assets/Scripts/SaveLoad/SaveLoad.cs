@@ -7,12 +7,12 @@ public class SaveLoad : MonoBehaviour
     //[SerializeField] private GameObject SaveCanvas;
     [Header("PlayerVariables")]
     public bool SavedAbleToAttack;
-    public int SavedHealth, SavedMaxHealth;
-    public float SavedAmmo, SavedEffectiveRange;
+    public int SavedHealth, SavedMaxHealth, SavedAmmo, SavedMaxAmmo;
+    public float SavedEffectiveRange;
     public string SavedRoomName;
     public bool[] BreakableDoors;
     //public double TimeSinceLoad;
-    public bool[] SavedAttackUnlockables, SavedMovementUnlockables;
+    public bool[] SavedOffensiveUnlockables, SavedMovementUnlockables, SavedDefensiveUnlockables, SavedMiscUnlockables;
     //public Vector3 nowPosition;
     private string saveSeparator = "#SAVE-VALUE#";
     public static SaveLoad instance;
@@ -61,6 +61,7 @@ public class SaveLoad : MonoBehaviour
             SavedAbleToAttack = bufferObject.SavedAbleToAttack;
             SavedHealth = bufferObject.SavedHealth;
             SavedAmmo = bufferObject.SavedAmmo;
+            SavedMaxAmmo = bufferObject.SavedMaxAmmo;
             SavedMaxHealth = bufferObject.SavedMaxHealth;
             SavedEffectiveRange = bufferObject.SavedEffectiveRange;
             SavedRoomName = bufferObject.SavedRoomName;
@@ -73,6 +74,7 @@ public class SaveLoad : MonoBehaviour
             SavedAbleToAttack = SavedAbleToAttack,
             SavedHealth = SavedHealth,
             SavedAmmo = SavedAmmo,
+            SavedMaxAmmo = SavedMaxAmmo,
             SavedMaxHealth = SavedMaxHealth,
             SavedEffectiveRange = SavedEffectiveRange,
             SavedRoomName = SavedRoomName,
@@ -91,10 +93,13 @@ public class SaveLoad : MonoBehaviour
     public void Save()
     {
         SavedAbleToAttack = PlayerAttack.instance.ableToAttack;
-        SavedAttackUnlockables = PlayerAttack.instance.Unlockables;
-        SavedMovementUnlockables = PlayerMovement.instance.Unlockables;
+        SavedOffensiveUnlockables = PlayerAttack.instance.OffensiveUnlockables;
+        SavedDefensiveUnlockables = PlayerAttack.instance.DefensiveUnlockables;
+        SavedMovementUnlockables = PlayerMovement.instance.MovementUnlockables;
+        SavedMiscUnlockables = PlayerMovement.instance.MiscUnlockables;
         SavedHealth = PlayerAttack.instance.Health;
         SavedAmmo = PlayerAttack.instance.ammo;
+        SavedMaxAmmo = PlayerAttack.instance.maxAmmo;
         SavedMaxHealth = PlayerAttack.instance.maxHealth;
         SavedEffectiveRange = PlayerAttack.instance.EffectiveRange;
         SavedVolume = AudioListener.volume;
@@ -117,10 +122,13 @@ public class SaveLoad : MonoBehaviour
         SaveObject saveObject = new SaveObject
         {
             SavedMovementUnlockables = SavedMovementUnlockables,
-SavedAttackUnlockables = SavedAttackUnlockables,
+            SavedOffensiveUnlockables = SavedOffensiveUnlockables,
+            SavedDefensiveUnlockables = SavedDefensiveUnlockables,
+            SavedMiscUnlockables = SavedMiscUnlockables,
             SavedAbleToAttack = SavedAbleToAttack,
             SavedHealth = SavedHealth,
             SavedAmmo = SavedAmmo,
+SavedMaxAmmo = SavedMaxAmmo,
             SavedMaxHealth = SavedMaxHealth,
             SavedEffectiveRange = SavedEffectiveRange,
             SavedRoomName = SavedRoomName,
@@ -177,10 +185,13 @@ SavedAttackUnlockables = SavedAttackUnlockables,
             PlayerAttack.instance.ableToAttack = saveObject.SavedAbleToAttack;
             PlayerAttack.instance.Health = saveObject.SavedHealth;
             PlayerAttack.instance.ammo = saveObject.SavedAmmo;
+            PlayerAttack.instance.maxAmmo = saveObject.SavedMaxAmmo;
             PlayerAttack.instance.maxHealth = saveObject.SavedMaxHealth;
             PlayerAttack.instance.EffectiveRange = saveObject.SavedEffectiveRange;
-            PlayerAttack.instance.Unlockables = saveObject.SavedAttackUnlockables;
-            PlayerMovement.instance.Unlockables = saveObject.SavedMovementUnlockables;
+            PlayerAttack.instance.OffensiveUnlockables = saveObject.SavedOffensiveUnlockables;
+            PlayerAttack.instance.DefensiveUnlockables = saveObject.SavedDefensiveUnlockables;
+            PlayerMovement.instance.MovementUnlockables = saveObject.SavedMovementUnlockables;
+            PlayerMovement.instance.MiscUnlockables = saveObject.SavedMiscUnlockables;
             //SaveStation.GetComponent<AudioSource>().clip = LoadJingle;
             //SaveStation.GetComponent<AudioSource>().Play();
         }
@@ -223,13 +234,14 @@ SavedAttackUnlockables = SavedAttackUnlockables,
 
     private class SaveObject
     {
-        public int SavedHealth, SavedMaxHealth;
-        public float SavedAmmo, SavedEffectiveRange;
+        public int SavedHealth, SavedMaxHealth, SavedAmmo, SavedMaxAmmo;
+        public float SavedEffectiveRange;
         public float SavedVolume;
         public string SavedRoomName;
         public bool SavedAbleToAttack;
 
-        public bool[] SavedAttackUnlockables, SavedMovementUnlockables;
+    public bool[] SavedOffensiveUnlockables, SavedMovementUnlockables, SavedDefensiveUnlockables, SavedMiscUnlockables;
+        //public bool[] SavedAttackUnlockables, SavedMovementUnlockables;
         //public string SceneName;
     }
 }

@@ -5,6 +5,7 @@ public class PickupScript : MonoBehaviour
 {
     public string AbilityUnlocked;
     public AudioSource audioSource;
+    public bool HealthDrop;
     //public AudioClip FanfareClip;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,12 +25,23 @@ public class PickupScript : MonoBehaviour
         {
 
             Player.GetComponent<PlayerAttack>().ableToAttack = true;
-            StartCoroutine(Timer());
+            //StartCoroutine(Timer());
         }
         if (Ability == "LongBeam")
         {
             Player.GetComponent<PlayerAttack>().EffectiveRange = 1.25f;
         }
+        if (Ability == "HealthPickup")
+        {
+            PlayerAttack.instance.maxHealth++;
+            InGameMenuController.instance.SetHealth();
+        }
+        if (Ability == "AmmoPickup")
+        {
+            PlayerAttack.instance.maxAmmo++;
+            InGameMenuController.instance.SetAmmo();   
+        }
+        StartCoroutine(Timer());
     }
     void OnTriggerEnter2D(Collider2D Coll)
     {
@@ -37,8 +49,15 @@ public class PickupScript : MonoBehaviour
         //{
         if (Coll.gameObject.CompareTag("Player"))
         {
+            if (HealthDrop)
+            {
 
+            }
+            else
+            {
+                
             UnlockAbility(AbilityUnlocked, Coll.gameObject);
+            }
             
         }
         //}
@@ -51,6 +70,7 @@ public class PickupScript : MonoBehaviour
     {
         Debug.Log("Play fanfare for 3 seconds, stop attack and movement");
         InputSystem.actions.FindActionMap("Attacks").Disable();
+        InputSystem.actions.FindActionMap("UI").Disable();
          PlayerMovement.instance.StopAllMovement();
         SaveLoad.instance.MusicManager.GetComponent<AudioSource>().Pause();
         audioSource.Play();
@@ -58,6 +78,7 @@ public class PickupScript : MonoBehaviour
         SaveLoad.instance.MusicManager.GetComponent<AudioSource>().UnPause();
         PlayerMovement.instance.AllowMovement();
         InputSystem.actions.FindActionMap("Attacks").Enable();
+        InputSystem.actions.FindActionMap("UI").Enable();
         Destroy(gameObject);
     }
 }
