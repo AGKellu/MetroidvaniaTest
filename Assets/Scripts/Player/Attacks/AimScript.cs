@@ -148,6 +148,7 @@ public class AimScript : MonoBehaviour
                 }
             GameObject Projectile = Instantiate(Shot, PlayerAttack.instance.gameObject.transform.position, UpperBody.transform.rotation);
             //GameObject Projectile = Instantiate(Shot, new Vector2(UpperBody.transform.position.x - .25f, UpperBody.transform.position.y - .1f), Shot.transform.rotation);
+            //Projectile.GetComponent<ProjectileScript>().Damage = 1;
             Projectile.GetComponent<ProjectileScript>().BelongsTo = PlayerAttack.instance.gameObject;
             Projectile.GetComponent<ProjectileScript>().mousePos = mousePos;
 

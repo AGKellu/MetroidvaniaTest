@@ -10,7 +10,8 @@ public class PlayerHitbox : MonoBehaviour
         {
             //Debug.Log("Please");
             //Debug.Log(collider.transform.parent.gameObject.name);
-            collider.transform.parent.gameObject.GetComponent<EnemyAttack>().TakeShatterDamage();
+            //collider.transform.parent.gameObject.GetComponent<EnemyAttack>().TakeShatterDamage();
+            //make this parry
         }
         if (collider.gameObject.CompareTag("Door"))
         {

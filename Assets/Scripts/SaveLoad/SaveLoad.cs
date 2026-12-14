@@ -7,7 +7,7 @@ public class SaveLoad : MonoBehaviour
     //[SerializeField] private GameObject SaveCanvas;
     [Header("PlayerVariables")]
     public bool SavedAbleToAttack;
-    public int SavedHealth, SavedMaxHealth, SavedAmmo, SavedMaxAmmo;
+    public int SavedHealth, SavedMaxHealth, SavedMaxAmmo;
     public float SavedEffectiveRange;
     public string SavedRoomName;
     public bool[] BreakableDoors;
@@ -60,7 +60,7 @@ public class SaveLoad : MonoBehaviour
             SaveObject bufferObject = JsonUtility.FromJson<SaveObject>(saveString);
             SavedAbleToAttack = bufferObject.SavedAbleToAttack;
             SavedHealth = bufferObject.SavedHealth;
-            SavedAmmo = bufferObject.SavedAmmo;
+            //SavedAmmo = bufferObject.SavedAmmo;
             SavedMaxAmmo = bufferObject.SavedMaxAmmo;
             SavedMaxHealth = bufferObject.SavedMaxHealth;
             SavedEffectiveRange = bufferObject.SavedEffectiveRange;
@@ -73,7 +73,7 @@ public class SaveLoad : MonoBehaviour
         {
             SavedAbleToAttack = SavedAbleToAttack,
             SavedHealth = SavedHealth,
-            SavedAmmo = SavedAmmo,
+            //SavedAmmo = SavedAmmo,
             SavedMaxAmmo = SavedMaxAmmo,
             SavedMaxHealth = SavedMaxHealth,
             SavedEffectiveRange = SavedEffectiveRange,
@@ -98,7 +98,7 @@ public class SaveLoad : MonoBehaviour
         SavedMovementUnlockables = PlayerMovement.instance.MovementUnlockables;
         SavedMiscUnlockables = PlayerMovement.instance.MiscUnlockables;
         SavedHealth = PlayerAttack.instance.Health;
-        SavedAmmo = PlayerAttack.instance.ammo;
+        //SavedAmmo = PlayerAttack.instance.ammo;
         SavedMaxAmmo = PlayerAttack.instance.maxAmmo;
         SavedMaxHealth = PlayerAttack.instance.maxHealth;
         SavedEffectiveRange = PlayerAttack.instance.EffectiveRange;
@@ -127,8 +127,9 @@ public class SaveLoad : MonoBehaviour
             SavedMiscUnlockables = SavedMiscUnlockables,
             SavedAbleToAttack = SavedAbleToAttack,
             SavedHealth = SavedHealth,
-            SavedAmmo = SavedAmmo,
-SavedMaxAmmo = SavedMaxAmmo,
+            //SavedAmmo = SavedAmmo,   
+            
+            SavedMaxAmmo = SavedMaxAmmo,
             SavedMaxHealth = SavedMaxHealth,
             SavedEffectiveRange = SavedEffectiveRange,
             SavedRoomName = SavedRoomName,
@@ -184,7 +185,8 @@ SavedMaxAmmo = SavedMaxAmmo,
             // PlayerAttack.instance.maxHealth = int.Parse(contents[2]);
             PlayerAttack.instance.ableToAttack = saveObject.SavedAbleToAttack;
             PlayerAttack.instance.Health = saveObject.SavedHealth;
-            PlayerAttack.instance.ammo = saveObject.SavedAmmo;
+            //PlayerAttack.instance.ammo = saveObject.SavedAmmo;
+            PlayerAttack.instance.ammo = saveObject.SavedMaxAmmo;
             PlayerAttack.instance.maxAmmo = saveObject.SavedMaxAmmo;
             PlayerAttack.instance.maxHealth = saveObject.SavedMaxHealth;
             PlayerAttack.instance.EffectiveRange = saveObject.SavedEffectiveRange;
@@ -234,7 +236,7 @@ SavedMaxAmmo = SavedMaxAmmo,
 
     private class SaveObject
     {
-        public int SavedHealth, SavedMaxHealth, SavedAmmo, SavedMaxAmmo;
+        public int SavedHealth, SavedMaxHealth,  SavedMaxAmmo;
         public float SavedEffectiveRange;
         public float SavedVolume;
         public string SavedRoomName;

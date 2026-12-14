@@ -18,18 +18,23 @@ public class EnemyAttack : MonoBehaviour
     private bool recoiling;
     [SerializeField] private bool pushable;
     private bool chasing = false;
+    private SpriteRenderer enemyRenderer;
+    
+    [SerializeField] private Material trueMaterial;
+    [SerializeField] private Material flashMaterial;
     //[SerializeField] private BoxCollider2D hitboxCollider;
-    [SerializeField] private GameObject FreezeBlock;
-    public bool Frozen;
+    //[SerializeField] private GameObject FreezeBlock;
+    //public bool Frozen;
     public GameObject DNADrop;
 
     void Start()
     {
         Anim = gameObject.GetComponent<Animator>();
         RB2D = gameObject.GetComponent<Rigidbody2D>();
+        enemyRenderer = GetComponent<SpriteRenderer>();
     }
     
-    public void TakeShatterDamage()
+    /*public void TakeShatterDamage()
     {
         if (Frozen)
         {
@@ -49,27 +54,53 @@ public class EnemyAttack : MonoBehaviour
             Debug.Log("push enemy");
         }
         
-    }
+    }*/
 
-    public void TakeDamage()
+    public void TakeDamage(int Damage)
     {
         if (!recoiling)
         {
-            FreezeBlock.SetActive(true);
-            Frozen = true;
+            //FreezeBlock.SetActive(true);
+            //Frozen = true;
             //Health -= AttackDamage;
             //if (Health <= 0)
             //{
-                //StartCoroutine(FreezeTime());
-               // Anim.SetTrigger("Dead");
-                RB2D.gravityScale = 0;
-                //RB2D.linearVelocity = new Vector2(0, 0);
-                RB2D.mass = 0;
-              //  Destroy(gameObject, 1);
+            //StartCoroutine(FreezeTime());
+            // Anim.SetTrigger("Dead");
+            // RB2D.gravityScale = 0;
+            //RB2D.linearVelocity = new Vector2(0, 0);
+            //RB2D.mass = 0;
+            //  Destroy(gameObject, 1);
             //}
+            Health -= Damage;
+
+            //yield return new WaitForSeconds(duration);
+            enemyRenderer.material = flashMaterial;
+            //  for (int i = 0; i< 5; i++)
+            //{
+
+            //yield return null;
+            // }
+            //yield return new WaitForSeconds(duration);
+            //Debug.Log("Hello");
+            //yield return new WaitForSeconds(duration);
+            //StartCoroutine(Flash());
+   
             recoiling = true;
+            if (Health <= 0)
+            {
+                Anim.SetTrigger("Dead");
+                Destroy(gameObject, 1);
+            GameObject Drop = Instantiate(DNADrop, transform.position, Quaternion.identity);
+            //
+            gameObject.SetActive(false);
+            }
+            else
+            {
+                
             Anim.SetTrigger("Damaged");
             Anim.SetBool("Idle", false);
+            }
            /* else
             {
                 if (pushable)
@@ -104,7 +135,7 @@ public class EnemyAttack : MonoBehaviour
         if (recoiling)
         {
             invulnFrames++;
-            if (invulnFrames >= 120)
+            if (invulnFrames >= 30)
             {
 
                 EndRecoil();
@@ -169,13 +200,15 @@ public class EnemyAttack : MonoBehaviour
         RB2D.linearVelocity = new Vector2(0, 0);
         Anim.SetBool("Damaged", false);
         Anim.SetBool("Idle", true);
+        
+            enemyRenderer.material = trueMaterial;
        // hitboxCollider.enabled = true;
         if (!chasing)
         {
             Anim.SetBool("Idle", true);
         }
-        FreezeBlock.SetActive(false);
-        Frozen = false;
+      //  FreezeBlock.SetActive(false);
+     //   Frozen = false;
     }
     
     

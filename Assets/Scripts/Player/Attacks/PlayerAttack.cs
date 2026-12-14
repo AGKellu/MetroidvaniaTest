@@ -843,16 +843,21 @@ public class PlayerAttack : MonoBehaviour
         //Debug.Log("Please");
         if (other.gameObject.CompareTag("Enemy"))
         {
-            if (!other.gameObject.GetComponent<EnemyAttack>().Frozen)
-            {
+            //if (!other.gameObject.GetComponent<EnemyAttack>().Frozen)
+            //{
 
                 //Debug.Log("Ran into the enemy");
 
                 TakeDamage(1);
                 PlayerMovement.instance.Recoil();
-            }
+            //}
 
 
+        }
+        if (other.gameObject.CompareTag("Hurtbox"))
+        {
+            TakeDamage(1);
+            PlayerMovement.instance.Recoil();
         }
         //else if (other.gameObject.CompareTag("Spike"))
         //{

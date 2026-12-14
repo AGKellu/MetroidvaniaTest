@@ -53,7 +53,7 @@ public class InGameMenuController : MonoBehaviour
             {
                 PlayerAttack.instance.reloading = true;
             }
-            
+
         }
         else
         {
@@ -71,7 +71,20 @@ public class InGameMenuController : MonoBehaviour
                 reloadingOutOfMenu = false;
             }
             PlayerAbilityScreen.SetActive(true);
+            CheckAbilities();
         }
+    }
+    public void CheckAbilities()
+    {
+        bool[] OffensiveUnlockables = PlayerAttack.instance.OffensiveUnlockables;
+        for (int i = 0; i < OffensiveUnlockables.Length; i++)
+        {
+            Debug.Log(OffensiveUnlockables[i]);
+            Debug.Log(OffensiveBG.transform.GetChild(i).gameObject.transform.GetChild(0).gameObject.GetComponent<TMP_Text>().text);
+        }
+        bool[] DefensiveUnlockables = PlayerAttack.instance.DefensiveUnlockables;
+        bool[] MovementUnlockables = PlayerMovement.instance.MovementUnlockables;
+        bool[] MiscUnlockables = PlayerMovement.instance.MiscUnlockables;
     }
     public void SetHealth()
     {
@@ -132,6 +145,10 @@ public class InGameMenuController : MonoBehaviour
             HealthBG.transform.GetChild(i-1).gameObject.GetComponent<Image>().color = HurtColor;
             //Debug.Log(HealthBG.transform.GetChild(i-1).gameObject.name);
         }*/
+    }
+    public void HealDamage(int Damage)
+    {
+        HealthBG.transform.GetChild(Damage).gameObject.GetComponent<Image>().color = UnHurtColor;
     }
     
 }

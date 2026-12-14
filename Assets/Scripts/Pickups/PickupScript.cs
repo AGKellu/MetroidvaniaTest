@@ -11,7 +11,10 @@ public class PickupScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if (HealthDrop)
+        {
+            Destroy(gameObject, 3);
+        }
     }
 
     // Update is called once per frame
@@ -51,7 +54,14 @@ public class PickupScript : MonoBehaviour
         {
             if (HealthDrop)
             {
+                if (PlayerAttack.instance.Health < PlayerAttack.instance.maxHealth)
+                {
 
+                    //InGameMenuController.instance.SetHealth();
+                    InGameMenuController.instance.HealDamage(PlayerAttack.instance.Health);
+                    PlayerAttack.instance.Health++;
+                }
+                Destroy(gameObject, 0);
             }
             else
             {

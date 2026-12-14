@@ -32,5 +32,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/UnderLair/UnderLairRoom7.unity
     guid: cacd1d8afa1c68444b4ab94e0e88c07b
+  - enabled: 1
+    path: Assets/Scenes/CharacterMenu.unity
+    guid: 26468b37f93d0cd4889f979659134230
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: c299ab856da377f47b17275f3ff974fa, type: 3}

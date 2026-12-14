@@ -207,3 +207,4 @@ MonoBehaviour:
   OpensIce: 0
   mousePos: {x: 0, y: 0, z: 0}
   force: 7.5
+  Damage: 1
