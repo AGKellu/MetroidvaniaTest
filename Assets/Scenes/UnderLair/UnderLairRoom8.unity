@@ -802,11 +802,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3452355051000060298, guid: 4c764fbc3cadc33468e2b9040248cc47, type: 3}
   m_PrefabInstance: {fileID: 175246463}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &175246465 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1699494306567353589, guid: 4c764fbc3cadc33468e2b9040248cc47, type: 3}
-  m_PrefabInstance: {fileID: 175246463}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &175246466 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3307431173639575813, guid: 4c764fbc3cadc33468e2b9040248cc47, type: 3}
@@ -1935,11 +1930,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3452355051000060298, guid: 4c764fbc3cadc33468e2b9040248cc47, type: 3}
   m_PrefabInstance: {fileID: 552486401}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &552486403 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1699494306567353589, guid: 4c764fbc3cadc33468e2b9040248cc47, type: 3}
-  m_PrefabInstance: {fileID: 552486401}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &620499484
 GameObject:
   m_ObjectHideFlags: 0
@@ -2345,7 +2335,7 @@ MonoBehaviour:
   m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
   m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_DeselectOnBackgroundClick: 1
+  m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6
@@ -3231,9 +3221,8 @@ MonoBehaviour:
   GOPositions: []
   Vals: {fileID: 11400000, guid: d0a6d281caa2dc745aa220a6d0eccbb7, type: 2}
   LeftDoor: {fileID: 552486402}
-  LeftTrans: {fileID: 552486403}
   RightDoor: {fileID: 175246464}
-  RightTrans: {fileID: 175246465}
+  Boss1: {fileID: 0}
 --- !u!4 &1029728532
 Transform:
   m_ObjectHideFlags: 0
@@ -5498,7 +5487,7 @@ Transform:
   m_GameObject: {fileID: 1481228634}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.6470757, y: -0.60385966, z: -10}
+  m_LocalPosition: {x: -22.434422, y: 1.8545902, z: -10}
   m_LocalScale: {x: 1, y: 1.3333334, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5623,7 +5612,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 1
+  orthographic size: 1.25
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

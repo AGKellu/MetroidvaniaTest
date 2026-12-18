@@ -120,7 +120,7 @@ public class PlayerAttack : MonoBehaviour
     //Start at 1 Ammo, end at 3 for demo
 
 
-    private InputAction VolumeControl;
+    //private InputAction VolumeControl;
     void Awake()
     {
         if (instance == null)

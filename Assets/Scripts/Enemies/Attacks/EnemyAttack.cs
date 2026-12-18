@@ -58,8 +58,22 @@ public class EnemyAttack : MonoBehaviour
 
     public void TakeDamage(int Damage)
     {
+        Health -= Damage;
+        if (Health <= 0)
+        {
+            Anim.SetTrigger("Dead");
+            Destroy(gameObject, 1);
+            GameObject Drop = Instantiate(DNADrop, transform.position, Quaternion.identity);
+            gameObject.SetActive(false);
+        }
+        
         if (!recoiling)
         {
+            if (Health > 0)
+            {
+                Anim.SetTrigger("Damaged");
+                Anim.SetBool("Idle", false);
+            }
             //FreezeBlock.SetActive(true);
             //Frozen = true;
             //Health -= AttackDamage;
@@ -72,7 +86,7 @@ public class EnemyAttack : MonoBehaviour
             //RB2D.mass = 0;
             //  Destroy(gameObject, 1);
             //}
-            Health -= Damage;
+            
 
             //yield return new WaitForSeconds(duration);
             enemyRenderer.material = flashMaterial;
@@ -87,7 +101,7 @@ public class EnemyAttack : MonoBehaviour
             //StartCoroutine(Flash());
    
             recoiling = true;
-            if (Health <= 0)
+            /*if (Health <= 0)
             {
                 Anim.SetTrigger("Dead");
                 Destroy(gameObject, 1);
@@ -100,7 +114,7 @@ public class EnemyAttack : MonoBehaviour
                 
             Anim.SetTrigger("Damaged");
             Anim.SetBool("Idle", false);
-            }
+            }*/
            /* else
             {
                 if (pushable)

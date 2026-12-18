@@ -13,6 +13,8 @@ public class InGameMenuController : MonoBehaviour
     //public Vector3 HurtColor;
     public Color HurtColor;
     public Color UnHurtColor;
+    public Sprite AbilitySprite;
+    public Sprite LockSprite;
     public GameObject HealthTick;
     //[Header("OffensiveBG")]
     public GameObject OffensiveBG;
@@ -24,6 +26,11 @@ public class InGameMenuController : MonoBehaviour
     public GameObject MiscBG;
     public static InGameMenuController instance;
     public bool reloadingOutOfMenu;
+    public GameObject LastSelectedGO;
+    public string[] OAbilityNames;
+    public string[] DAbilityNames;
+    public string[] MAbilityNames;
+    public string[] MiAbilityNames;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -54,9 +61,15 @@ public class InGameMenuController : MonoBehaviour
                 PlayerAttack.instance.reloading = true;
             }
 
+            LastSelectedGO = EventSystem.current.currentSelectedGameObject;
+
         }
         else
         {
+            //bool[] OUnlockables = PlayerAttack.instance.OffensiveUnlockables;
+            //bool[] DUnlockables = PlayerAttack.instance.DefensiveUnlockables;
+            //bool[] MUnlockables = PlayerMovement.instance.MovementUnlockables;
+            //bool[] MiUnlockables = PlayerMovement.instance.MiscUnlockables;
 
             InputSystem.actions.FindActionMap("Move").Disable();
             InputSystem.actions.FindActionMap("Attacks").Disable();
@@ -70,13 +83,44 @@ public class InGameMenuController : MonoBehaviour
             {
                 reloadingOutOfMenu = false;
             }
+            if (LastSelectedGO != null)
+            {
+                EventSystem.current.SetSelectedGameObject(LastSelectedGO);
+            }
+            else
+            {
+                //Debug.Log(OffensiveBG.transform.GetChild(0).gameObject.name);
+                EventSystem.current.SetSelectedGameObject(OffensiveBG.transform.GetChild(0).gameObject);
+            }
             PlayerAbilityScreen.SetActive(true);
+
             CheckAbilities();
         }
     }
     public void CheckAbilities()
     {
-        bool[] OffensiveUnlockables = PlayerAttack.instance.OffensiveUnlockables;
+        for (int i = 0; i < PlayerAttack.instance.OffensiveUnlockables.Length; i++)
+        {
+            if (PlayerAttack.instance.OffensiveUnlockables[i])
+            {
+
+                //Debug.Log(OffensiveUnlockables[i]);
+
+                OffensiveBG.transform.GetChild(i).gameObject.GetComponent<Image>().sprite = AbilitySprite;
+
+                //Debug.Log(OffensiveBG.transform.GetChild(i).gameObject.transform.GetChild(0).gameObject.GetComponent<TMP_Text>().text);
+
+                TMP_Text TextBoxText = OffensiveBG.transform.GetChild(i).gameObject.transform.GetChild(0).gameObject.GetComponent<TMP_Text>();
+                TextBoxText.text = OAbilityNames[i];
+                //OffensiveBG.transform.GetChild(i).gameObject.GetComponent<TMP_Text>().text = OAbilityNames[i];
+            }
+            else
+            {
+                OffensiveBG.transform.GetChild(i).gameObject.GetComponent<Image>().sprite = LockSprite;
+
+            }
+        }
+        /*bool[] OffensiveUnlockables = PlayerAttack.instance.OffensiveUnlockables;
         for (int i = 0; i < OffensiveUnlockables.Length; i++)
         {
             Debug.Log(OffensiveUnlockables[i]);
@@ -84,7 +128,96 @@ public class InGameMenuController : MonoBehaviour
         }
         bool[] DefensiveUnlockables = PlayerAttack.instance.DefensiveUnlockables;
         bool[] MovementUnlockables = PlayerMovement.instance.MovementUnlockables;
-        bool[] MiscUnlockables = PlayerMovement.instance.MiscUnlockables;
+        bool[] MiscUnlockables = PlayerMovement.instance.MiscUnlockables;*/
+    }
+    public void SwitchAbility(GameObject Button)
+    {
+        //Debug.Log(Button.transform.parent.gameObject.name);
+        Debug.Log(Button.transform.GetSiblingIndex());
+        if (Button.transform.parent.gameObject == OffensiveBG)
+        {
+            //Debug.Log("Get Offensive Abilities");
+            if (Button.transform.GetChild(0).GetComponent<TMP_Text>().text == "Locked")
+            {
+
+            }
+            else
+            {
+                PlayerAttack.instance.OffensiveUnlockables[Button.transform.GetSiblingIndex()] = !PlayerAttack.instance.OffensiveUnlockables[Button.transform.GetSiblingIndex()];
+                if (Button.GetComponent<Image>().sprite == AbilitySprite)
+                {
+                    Button.GetComponent<Image>().sprite = LockSprite;
+                }
+                else
+                {
+                    Button.GetComponent<Image>().sprite = AbilitySprite;
+
+                }
+            }
+        }
+        else if (Button.transform.parent.gameObject == DefensiveBG)
+        {
+            //Debug.Log("Get Defensive Abilities");
+            if (Button.transform.GetChild(0).GetComponent<TMP_Text>().text == "Locked")
+            {
+
+            }
+            else
+            {
+                PlayerAttack.instance.DefensiveUnlockables[Button.transform.GetSiblingIndex()] = !PlayerAttack.instance.DefensiveUnlockables[Button.transform.GetSiblingIndex()];
+                if (Button.GetComponent<Image>().sprite == AbilitySprite)
+                {
+                    Button.GetComponent<Image>().sprite = LockSprite;
+                }
+                else
+                {
+                    Button.GetComponent<Image>().sprite = AbilitySprite;
+
+                }
+            }
+        }
+        else if (Button.transform.parent.gameObject == MovementBG)
+        {
+            //Debug.Log("Get Movement Abilities");
+            if (Button.transform.GetChild(0).GetComponent<TMP_Text>().text == "Locked")
+            {
+
+            }
+            else
+            {
+                PlayerMovement.instance.MovementUnlockables[Button.transform.GetSiblingIndex()] = !PlayerMovement.instance.MovementUnlockables[Button.transform.GetSiblingIndex()];
+                if (Button.GetComponent<Image>().sprite == AbilitySprite)
+                {
+                    Button.GetComponent<Image>().sprite = LockSprite;
+                }
+                else
+                {
+                    Button.GetComponent<Image>().sprite = AbilitySprite;
+
+                }
+            }
+        }
+        else if (Button.transform.parent.gameObject == MiscBG)
+        {
+            //Debug.Log("Get Misc Abilities");
+            if (Button.transform.GetChild(0).GetComponent<TMP_Text>().text == "Locked")
+            {
+
+            }
+            else
+            {
+                PlayerMovement.instance.MiscUnlockables[Button.transform.GetSiblingIndex()] = !PlayerMovement.instance.MiscUnlockables[Button.transform.GetSiblingIndex()];
+                if (Button.GetComponent<Image>().sprite == AbilitySprite)
+                {
+                    Button.GetComponent<Image>().sprite = LockSprite;
+                }
+                else
+                {
+                    Button.GetComponent<Image>().sprite = AbilitySprite;
+
+                }
+            }
+        }
     }
     public void SetHealth()
     {
@@ -114,7 +247,7 @@ public class InGameMenuController : MonoBehaviour
     }
     void Update()
     {
-        
+
         /*if (PlayerAttack.instance.reloading && (PlayerAttack.instance.ammo < PlayerAttack.instance.maxAmmo))
         {
             AmmoBG.transform.GetChild(PlayerAttack.instance.ammo).GetComponent<Image>().fillAmount += 0.1f;
@@ -150,5 +283,5 @@ public class InGameMenuController : MonoBehaviour
     {
         HealthBG.transform.GetChild(Damage).gameObject.GetComponent<Image>().color = UnHurtColor;
     }
-    
+
 }

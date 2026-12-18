@@ -193,19 +193,19 @@ TextureImporter:
       name: Die-Sheet_0
       rect:
         serializedVersion: 2
-        x: 429
-        y: 27
-        width: 7
-        height: 7
+        x: 0
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: be8598e6aead741d0800000000000000
+      spriteID: 0a812d999dc2be44589f499f40a00180
       internalID: -3366481496024459029
       vertices: []
       indices: 
@@ -215,19 +215,19 @@ TextureImporter:
       name: Die-Sheet_1
       rect:
         serializedVersion: 2
-        x: 441
-        y: 28
-        width: 7
-        height: 6
+        x: 59
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a2dcde4ce472994b0800000000000000
+      spriteID: 4ba52999c3381da479fcb59174fe64b6
       internalID: -5433268256180941526
       vertices: []
       indices: 
@@ -237,19 +237,19 @@ TextureImporter:
       name: Die-Sheet_2
       rect:
         serializedVersion: 2
-        x: 484
-        y: 31
-        width: 7
-        height: 7
+        x: 118
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dc6f20013d918dbf0800000000000000
+      spriteID: 8ab3bf3c43154ad419e6395a28493a02
       internalID: -299460980922714419
       vertices: []
       indices: 
@@ -259,19 +259,19 @@ TextureImporter:
       name: Die-Sheet_3
       rect:
         serializedVersion: 2
-        x: 501
-        y: 33
-        width: 6
-        height: 6
+        x: 177
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dde68ccdb053866a0800000000000000
+      spriteID: 441a14fd5d0ba3a4fb926380b7910436
       internalID: -6455851740770570531
       vertices: []
       indices: 
@@ -281,19 +281,19 @@ TextureImporter:
       name: Die-Sheet_4
       rect:
         serializedVersion: 2
-        x: 517
-        y: 29
-        width: 6
-        height: 6
+        x: 236
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e132211481ae59790800000000000000
+      spriteID: 19e5170a65c348345886965dd29116f2
       internalID: -7523850212560723170
       vertices: []
       indices: 
@@ -303,19 +303,19 @@ TextureImporter:
       name: Die-Sheet_5
       rect:
         serializedVersion: 2
-        x: 525
+        x: 295
         y: 0
-        width: 58
-        height: 42
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f3d9dd75e23d099c0800000000000000
+      spriteID: add5fe77ab04b884e8b9b91d811416b4
       internalID: -3922403079443604161
       vertices: []
       indices: 
@@ -325,19 +325,19 @@ TextureImporter:
       name: Die-Sheet_6
       rect:
         serializedVersion: 2
-        x: 585
+        x: 354
         y: 0
-        width: 107
-        height: 43
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 76dab97e5b03a06d0800000000000000
+      spriteID: 8e675003b5a737b44a1a13c268a11ef6
       internalID: -3023550641992913561
       vertices: []
       indices: 
@@ -347,19 +347,19 @@ TextureImporter:
       name: Die-Sheet_7
       rect:
         serializedVersion: 2
-        x: 373
-        y: 20
-        width: 8
-        height: 8
+        x: 413
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 052aef98f543d4a80800000000000000
+      spriteID: 5f0049f9210034d4a8c05db5a8fb7043
       internalID: -8481064938327072176
       vertices: []
       indices: 
@@ -369,19 +369,19 @@ TextureImporter:
       name: Die-Sheet_8
       rect:
         serializedVersion: 2
-        x: 382
-        y: 20
-        width: 7
-        height: 7
+        x: 472
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: de0f1ffb8194e72c0800000000000000
+      spriteID: 177ddecfcb8dd184187bbcd1f1ba78e5
       internalID: -4432024612637642515
       vertices: []
       indices: 
@@ -391,19 +391,19 @@ TextureImporter:
       name: Die-Sheet_9
       rect:
         serializedVersion: 2
-        x: 391
-        y: 19
-        width: 8
-        height: 8
+        x: 531
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7a683b645c1941c40800000000000000
+      spriteID: 70a5e2c0097babe4fa2137b76679cd0d
       internalID: 5482166922897491623
       vertices: []
       indices: 
@@ -413,19 +413,19 @@ TextureImporter:
       name: Die-Sheet_10
       rect:
         serializedVersion: 2
-        x: 419
-        y: 17
-        width: 8
-        height: 8
+        x: 590
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 618766f6bb5bd7ff0800000000000000
+      spriteID: b730009f7841cec4e84facd1672f12fc
       internalID: -36673405316597738
       vertices: []
       indices: 
@@ -435,438 +435,20 @@ TextureImporter:
       name: Die-Sheet_11
       rect:
         serializedVersion: 2
-        x: 455
-        y: 24
-        width: 7
-        height: 7
+        x: 649
+        y: 0
+        width: 59
+        height: 40
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d78f59f807059a8c0800000000000000
+      spriteID: 26610e5ab8527c340b28e734b8e1b7c0
       internalID: -3987567550684333955
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_12
-      rect:
-        serializedVersion: 2
-        x: 475
-        y: 6
-        width: 12
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ba73747e7f4b038d0800000000000000
-      internalID: -2868593985804879957
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_13
-      rect:
-        serializedVersion: 2
-        x: 79
-        y: 0
-        width: 25
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 913d48f48fbf3efa0800000000000000
-      internalID: -5772493253454277863
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_14
-      rect:
-        serializedVersion: 2
-        x: 138
-        y: 0
-        width: 25
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9e8804a671292a300800000000000000
-      internalID: 261932357605427433
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_15
-      rect:
-        serializedVersion: 2
-        x: 314
-        y: 0
-        width: 25
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: afe938edd6a2de2e0800000000000000
-      internalID: -2094971600284442886
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_16
-      rect:
-        serializedVersion: 2
-        x: 366
-        y: 13
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0bf3d5575d95321c0800000000000000
-      internalID: -4529678026872635472
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_17
-      rect:
-        serializedVersion: 2
-        x: 390
-        y: 11
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9837ff44515576210800000000000000
-      internalID: 1326122165124166537
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_18
-      rect:
-        serializedVersion: 2
-        x: 426
-        y: 12
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 98b6ddeae9e843fa0800000000000000
-      internalID: -5821871606093485175
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_19
-      rect:
-        serializedVersion: 2
-        x: 433
-        y: 0
-        width: 23
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 61ae6ab707b978f70800000000000000
-      internalID: 9189484472085965334
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_20
-      rect:
-        serializedVersion: 2
-        x: 457
-        y: 14
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9d2852c44d8fbec40800000000000000
-      internalID: 5542797357103809241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_21
-      rect:
-        serializedVersion: 2
-        x: 522
-        y: 17
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6323057795131a750800000000000000
-      internalID: 6314382412873740854
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_22
-      rect:
-        serializedVersion: 2
-        x: 20
-        y: 0
-        width: 23
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aa88a9f55aa638c40800000000000000
-      internalID: 5513367627337730218
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_23
-      rect:
-        serializedVersion: 2
-        x: 197
-        y: 0
-        width: 24
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ff505fbc60ee80a30800000000000000
-      internalID: 4181853966972552703
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_24
-      rect:
-        serializedVersion: 2
-        x: 257
-        y: 0
-        width: 22
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9e4f279a783e6f850800000000000000
-      internalID: 6410561291411453161
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_25
-      rect:
-        serializedVersion: 2
-        x: 368
-        y: 2
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 64605012e66a54df0800000000000000
-      internalID: -196568016790157754
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_26
-      rect:
-        serializedVersion: 2
-        x: 373
-        y: 0
-        width: 24
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 160c2a0057f7ad530800000000000000
-      internalID: 3880554169431670881
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_27
-      rect:
-        serializedVersion: 2
-        x: 396
-        y: 2
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: af3a1e594200f8a40800000000000000
-      internalID: 5372513037609706490
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_28
-      rect:
-        serializedVersion: 2
-        x: 422
-        y: 4
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 30b67cba91b3b9540800000000000000
-      internalID: 5015667591449373443
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_29
-      rect:
-        serializedVersion: 2
-        x: 460
-        y: 5
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b4c864c6174a04e70800000000000000
-      internalID: 9097452054343224395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Die-Sheet_30
-      rect:
-        serializedVersion: 2
-        x: 492
-        y: 0
-        width: 23
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ee383612875b488b0800000000000000
-      internalID: -5150792546244131858
       vertices: []
       indices: 
       edges: []
@@ -875,7 +457,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7d5aebe4f68c10644ab9cdca383b2955
     internalID: 0
     vertices: []
     indices: 
@@ -883,33 +465,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":12.0,"y":1.0},"gridSpriteSize":{"x":59.0,"y":40.0},"gridSpriteOffset":{"x":0.0,"y":3.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Die-Sheet_0: -3366481496024459029
       Die-Sheet_1: -5433268256180941526
       Die-Sheet_10: -36673405316597738
       Die-Sheet_11: -3987567550684333955
-      Die-Sheet_12: -2868593985804879957
-      Die-Sheet_13: -5772493253454277863
-      Die-Sheet_14: 261932357605427433
-      Die-Sheet_15: -2094971600284442886
-      Die-Sheet_16: -4529678026872635472
-      Die-Sheet_17: 1326122165124166537
-      Die-Sheet_18: -5821871606093485175
-      Die-Sheet_19: 9189484472085965334
       Die-Sheet_2: -299460980922714419
-      Die-Sheet_20: 5542797357103809241
-      Die-Sheet_21: 6314382412873740854
-      Die-Sheet_22: 5513367627337730218
-      Die-Sheet_23: 4181853966972552703
-      Die-Sheet_24: 6410561291411453161
-      Die-Sheet_25: -196568016790157754
-      Die-Sheet_26: 3880554169431670881
-      Die-Sheet_27: 5372513037609706490
-      Die-Sheet_28: 5015667591449373443
-      Die-Sheet_29: 9097452054343224395
       Die-Sheet_3: -6455851740770570531
-      Die-Sheet_30: -5150792546244131858
       Die-Sheet_4: -7523850212560723170
       Die-Sheet_5: -3922403079443604161
       Die-Sheet_6: -3023550641992913561
