@@ -53,7 +53,7 @@ public class EnemyMove : MonoBehaviour
                 }
                 else if (frontBump != null && bellyBump == null && backBump == null)
                 {
-                    transform.Rotate(0.0f, 0.0f, 1.5f * rotation, Space.Self);
+                    transform.Rotate(0.0f, 0.0f, 1.5f * rotation * Time.deltaTime, Space.Self);
                 }
 
                 if (bellyBump == null && wallBump == null)

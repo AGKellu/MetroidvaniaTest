@@ -32,7 +32,26 @@ public class ProjectileScript : MonoBehaviour
     {
         float step = force * Time.deltaTime;
         //transform.position = Vector3.MoveTowards(transform.position, mousePos, step);
-        transform.position += MoveVector *  3* Time.deltaTime;
+        //Vector3 newRotate = Vector3.RotateTowards(transform.forward, (mousePos - transform.position), 1f, 0.0f); // Angle towards the player
+        //Vector2 newRotate = (mousePos - transform.position);
+        //transform.rotation = Quaternion.LookRotation(newRotate);
+        //transform.position += MoveVector *  3* Time.deltaTime;
+        //var lookPos = mousePos - transform.position;
+        //lookPos.y = 0;
+        //var rotation = Quaternion.LookRotation(lookPos);
+        //transform.rotation = Quaternion.Slerp(transform.rotation, rotation, Time.deltaTime * 2);
+        //transform.up = MoveVector;
+        Vector3 targ =mousePos;
+            targ.z = 0f;
+
+            Vector3 objectPos = transform.position;
+            targ.x = targ.x - objectPos.x;
+            targ.y = targ.y - objectPos.y;
+
+            float angle = Mathf.Atan2(targ.y, targ.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+        transform.position += MoveVector * 3 * Time.deltaTime;
+        
         //Debug.Log(transform.position);
     }
 

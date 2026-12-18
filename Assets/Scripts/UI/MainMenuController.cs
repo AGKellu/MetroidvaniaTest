@@ -29,12 +29,13 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private float defaultBrightness = 1;
     [SerializeField] private TMP_Dropdown qualityDropdown;
     [SerializeField] private Toggle fullscreenToggle;
-    private int _qualityLevel;
+    //private int _qualityLevel;
     private bool _isFullScreen;
     private float _brightnessLevel;
     public TMP_Dropdown resolutionDropdown;
     private Resolution[] resolutions;
-
+    //private List<double> ValidFrameRates;
+    private List<int> ValidFrameRates = new List<int>();
     [Header("ConfirmationPrompt")]
     [SerializeField] private GameObject confirmationPrompt = null;
 
@@ -70,20 +71,38 @@ public class MainMenuController : MonoBehaviour
     {
         resolutions = Screen.resolutions;
         resolutionDropdown.ClearOptions();
+        qualityDropdown.ClearOptions();
         List<string> options = new List<string>();
+        List<string> refreshOptions = new List<string>();
         int currentResolutionIndex = 0;
+        int currentRefreshRateIndex = 0;
         for (int i = 0; i < resolutions.Length; i++)
         {
+
+            //double FrameRate = resolutions[i].refreshRateRatio.value;
+            //Debug.Log(Mathf.RoundToInt((float)FrameRate));
+            //ValidFrameRates.Add(Mathf.RoundToInt((float)FrameRate));
             string option = resolutions[i].width + " x " + resolutions[i].height;
+            string FrameRate = Mathf.RoundToInt((float)resolutions[i].refreshRateRatio.value).ToString(); 
             options.Add(option);
+            refreshOptions.Add(FrameRate);
             if (resolutions[i].width == Screen.width && resolutions[i].height == Screen.height)
             {
                 currentResolutionIndex = i;
+                if (resolutions[i].refreshRateRatio.value == Screen.currentResolution.refreshRateRatio.value)
+                {
+                    currentRefreshRateIndex = i;
+                }
             }
+            
         }
         resolutionDropdown.AddOptions(options);
+        qualityDropdown.AddOptions(refreshOptions);
         resolutionDropdown.value = currentResolutionIndex;
+        qualityDropdown.value = currentRefreshRateIndex;
         resolutionDropdown.RefreshShownValue();
+        qualityDropdown.RefreshShownValue();
+        
         //Debug.Log(SaveLoad.instance.SetFloat());
         //AudioListener.volume = SaveLoad.instance.SetFloat();
         SaveLoad.instance.LoadPrefs();
@@ -115,7 +134,7 @@ public class MainMenuController : MonoBehaviour
     public void SetResolution(int resolutionIndex)
     {
         Resolution resolution = resolutions[resolutionIndex];
-        Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
+        Screen.SetResolution(resolution.width, resolution.height, _isFullScreen);
     }
 
     public void NewGameDialogYes()
@@ -310,15 +329,15 @@ public class MainMenuController : MonoBehaviour
     {
         _isFullScreen = isfullscreen;
     }
-    public void SetQuality(int QualityIndex)
+    /*public void SetQuality(int QualityIndex)
     {
         _qualityLevel = QualityIndex;
-    }
+    }*/
     public void GraphicsApply()
     {
         //PlayerPrefs.SetFloat("masterBrightness", _brightnessLevel);
         // PlayerPrefs.SetInt("masterQuality", _qualityLevel);
-        QualitySettings.SetQualityLevel(_qualityLevel);
+        //QualitySettings.SetQualityLevel(_qualityLevel);
         // PlayerPrefs.SetInt("masterFullscreen", (_isFullScreen ? 1 : 0));
         Screen.fullScreen = _isFullScreen;
         StartCoroutine(ConfirmationBox());

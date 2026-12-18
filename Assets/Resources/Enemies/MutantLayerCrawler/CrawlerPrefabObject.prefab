@@ -360,7 +360,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMove
   Crawler: 1
   speed: 0.5
-  rotation: 4
+  rotation: 8
   front: {fileID: 221584828736315380}
   back: {fileID: 4608916093237545776}
   belly: {fileID: 3667535515478794681}

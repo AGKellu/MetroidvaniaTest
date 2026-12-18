@@ -133,7 +133,7 @@ public class InGameMenuController : MonoBehaviour
     public void SwitchAbility(GameObject Button)
     {
         //Debug.Log(Button.transform.parent.gameObject.name);
-        Debug.Log(Button.transform.GetSiblingIndex());
+        //Debug.Log(Button.transform.GetSiblingIndex());
         if (Button.transform.parent.gameObject == OffensiveBG)
         {
             //Debug.Log("Get Offensive Abilities");
